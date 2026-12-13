@@ -9,6 +9,7 @@ dist/
 
 # Local reference archive (active assets live in src/assets/ & public/media/)
 _refs/
+RP_Instruction_KADASHI.md
 
 # Logs & OS/editor artifacts
 *.log
