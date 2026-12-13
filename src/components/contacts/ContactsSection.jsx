@@ -4,7 +4,16 @@ import { audioEngine } from '../../utils/audioEngine.js';
 import { ChamferBox } from '../layout/ChamferBox.jsx';
 import KarTaBeskar from '../layout/KarTaBeskar.jsx';
 import MandoaGlyphs from '../layout/MandoaGlyphs.jsx';
+import SectionLoader from '../layout/SectionLoader.jsx';
 import ContactDialog from './ContactDialog.jsx';
+
+const CONTACTS_LOADER_LOGS = [
+  { text: '> ЗАПРОС К РЕЕСТРУ ПЕРЕМЕННЫХ И КОНТАКТОВ · 16:9 GrS...', status: '[ АРХИВ ]' },
+  { text: '> ПРОВЕРКА УЧЁТНЫХ ЯЧЕЕК (1 АКТИВНАЯ · 5 РЕЗЕРВ)...', status: '[ СВЕРКА ]' },
+  { text: '> КАЛИБРОВКА ОЦЕНОК ПРЕДСКАЗУЕМОСТИ И УГРОЗЫ...', status: '[ OK ]', tone: 'ok' },
+  { text: '> ИЗОЛЯЦИЯ КАРТОТЕКИ ОТ СЕТЕВЫХ ПРОТОКОЛОВ ИББ...', status: '[ ЛОКАЛЬНО ]' },
+  { text: '> РЕЕСТР ЛИЦ РАСШИФРОВАН И ГОТОВ К ПРОСМОТРУ.', status: '[ ГОТОВО ]', tone: 'ok' }
+];
 
 function handleChipPointerMove(event) {
   if (typeof window === 'undefined' || event.pointerType === 'touch') return;
@@ -36,7 +45,7 @@ function handleChipPointerLeave(event) {
   el.style.setProperty('--my', '50%');
 }
 
-export default function ContactsSection() {
+export default function ContactsSection({ isLoaded, onLoaded }) {
   const [selected, setSelected] = useState(null);
 
   return (
@@ -64,7 +73,18 @@ export default function ContactsSection() {
         </div>
       </div>
 
-      <div className="notice-strip">
+      {!isLoaded ? (
+        <SectionLoader
+          title="РАСШИФРОВКА РЕЕСТРА ЛИЦ · ПЕРЕМЕННЫЕ"
+          subtitle="ИНДЕКСАЦИЯ КОНТАКТОВ, РИСКОВ И РЕЗЕРВНЫХ ЯЧЕЕК"
+          mandoa="ARUE"
+          logs={CONTACTS_LOADER_LOGS}
+          durationMs={2600}
+          onComplete={onLoaded}
+        />
+      ) : (
+        <>
+          <div className="notice-strip">
         <strong>ПРИНЦИП УЧЁТА:</strong>
         Вексис работает без постоянных союзников и личных связей, оценивая встречных по предсказуемости, полезности и уровню риска. Пять резервных ячеек открыты для регистрации новых лиц сектора.
       </div>
@@ -153,7 +173,9 @@ export default function ContactsSection() {
         ))}
       </div>
 
-      <ContactDialog contact={selected} onClose={() => setSelected(null)} />
+          <ContactDialog contact={selected} onClose={() => setSelected(null)} />
+        </>
+      )}
     </section>
   );
 }

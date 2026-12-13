@@ -195,7 +195,12 @@ export default function App() {
                 onLoaded={() => markSectionLoaded('operations')}
               />
             )}
-            {activeTab === 'contacts' && <ContactsSection />}
+            {activeTab === 'contacts' && (
+              <ContactsSection
+                isLoaded={loadedSections.has('contacts')}
+                onLoaded={() => markSectionLoaded('contacts')}
+              />
+            )}
             {activeTab === 'ship' && (
               <ShipSection
                 isLoaded={loadedSections.has('ship')}
