@@ -76,48 +76,53 @@ export default function DossierSection({ isLoaded, onLoaded }) {
           </div>
 
           <div className="dossier-bento">
-            <div className="dossier-articles">
-              {DOSSIER_CHAPTERS.map((chapter, idx) => (
-                <article className="tech-panel dossier-chapter-panel" key={chapter.id}>
-                  <div className="card-head">
-                    <span>{chapter.tag}</span>
-                    <span className="micro-stamp">СЕГМЕНТ 0{idx + 1}/04 · АРХИВ ИББ</span>
-                  </div>
+            <div className="dossier-ledger">
+              <div className="dossier-ledger-bar">
+                <span>ЛИЧНОЕ ДЕЛО // VK-19BBY-MAMBA</span>
+                <span>04 РАЗДЕЛА · 22–19 ДБЯ</span>
+              </div>
 
-                  <header className="dossier-heading">
-                    <h2 className="dossier-title">{chapter.title}</h2>
-                  </header>
+              {DOSSIER_CHAPTERS.map((chapter, idx) => {
+                const entryNum = String(idx + 1).padStart(2, '0');
+                const subTag = chapter.tag.replace(/^АРХИВ\s*\/\/\s*\d+\s*·\s*/i, '');
+                const cleanTitle = chapter.title.replace(/^\d+\.\s*/, '');
+                const isCritical = chapter.id === 'fracture';
 
-                  <div className="dossier-chapter-body">
-                    {chapter.paragraphs.map((segments, pIdx) => (
-                      <p className="dossier-p" key={pIdx}>
-                        {segments.map((seg, sIdx) =>
-                          typeof seg === 'string' ? (
-                            <span key={sIdx}>{seg}</span>
-                          ) : (
-                            <InlineDecrypt key={seg.id || sIdx} masked={seg.masked} revealed={seg.revealed} />
-                          )
-                        )}
-                      </p>
-                    ))}
-                  </div>
+                return (
+                  <article
+                    className={`dossier-entry${isCritical ? ' is-critical' : ''}`}
+                    key={chapter.id}
+                  >
+                    <div className="dossier-entry-idx">
+                      <span className="dossier-entry-num">{entryNum}</span>
+                      <span className="dossier-entry-tag">{subTag}</span>
+                    </div>
 
-                  <footer className="dossier-chapter-foot">
-                    <span className="micro-stamp">РЕВИЗИЯ: 19 ДБЯ · ЦЕЛОСТНОСТЬ 100%</span>
-                    <span className="dossier-foot-status">
-                      <span className="class-sq is-ok" aria-hidden="true" />
-                      <span>ВЕРИФИЦИРОВАНО</span>
-                    </span>
-                  </footer>
-                </article>
-              ))}
+                    <div className="dossier-entry-content">
+                      <h2 className="dossier-title">{cleanTitle}</h2>
+
+                      {chapter.paragraphs.map((segments, pIdx) => (
+                        <p className="dossier-p" key={pIdx}>
+                          {segments.map((seg, sIdx) =>
+                            typeof seg === 'string' ? (
+                              <span key={sIdx}>{seg}</span>
+                            ) : (
+                              <InlineDecrypt key={seg.id || sIdx} masked={seg.masked} revealed={seg.revealed} />
+                            )
+                          )}
+                        </p>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <aside className="dossier-side">
-              <div className="tech-panel timeline-panel">
-                <div className="card-head">
+              <div className="dossier-side-block timeline-block">
+                <div className="dossier-side-head">
                   <span>ХРОНИКА · 22 ДБЯ → 19 ДБЯ</span>
-                  <span style={{ color: 'var(--ash-light)' }}>5 ВЕХ</span>
+                  <span className="micro-stamp">5 ВЕХ</span>
                 </div>
                 <div className="tl-list">
                   {DOSSIER_TIMELINE.map(item => (
@@ -177,17 +182,17 @@ export default function DossierSection({ isLoaded, onLoaded }) {
                 </TacButton>
               </ChamferBox>
 
-              <div className="tech-panel psych-panel">
-                <div className="card-head">
-                  <span>ПСИХОПРОФИЛЬ И УЯЗВИМОСТИ · СТРАТЕГ</span>
+              <div className="dossier-side-block psych-block">
+                <div className="dossier-side-head">
+                  <span>ПСИХОПРОФИЛЬ · СТРАТЕГ</span>
                   <span className="class-sq" aria-hidden="true" />
                 </div>
                 <div className="psych-list">
                   {PSYCH_VULNERABILITIES.map(item => (
-                    <div className="psych-item" key={item.code}>
+                    <div className="psych-row" key={item.code}>
                       <div className="psych-item-head">
-                        <span className="class-sq" aria-hidden="true" />
-                        <span>{item.code} // {item.title}</span>
+                        <span className="psych-code">{item.code}</span>
+                        <span>{item.title}</span>
                       </div>
                       <p className="psych-item-desc">{item.desc}</p>
                     </div>
