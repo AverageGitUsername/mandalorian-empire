@@ -41,6 +41,7 @@ class TacticalAudioEngine {
     this.bgmFailed = !HAS_AMBIENT;
     this.fadeTimer = 0;
     this.lastHoverAt = 0;
+    this.lastChipHoverAt = 0;
     this.noiseBuf = null;
     this.listeners = new Set();
   }
@@ -165,6 +166,28 @@ class TacticalAudioEngine {
     if (t - this.lastHoverAt < 48) return;
     this.lastHoverAt = t;
     this.noiseBurst({ freq: 2400 + Math.random() * 220, dur: 0.008, gain: 0.016, q: 3.4 });
+  }
+
+  chipHover(variant = 0) {
+    const t = performance.now();
+    if (t - this.lastChipHoverAt < 72) return;
+    this.lastChipHoverAt = t;
+    const base = 980 + (variant % 6) * 55;
+    this.noiseBurst({ freq: 3100, dur: 0.006, gain: 0.015, q: 3.2 });
+    this.tone({ freq: base, freqEnd: base * 1.32, type: 'sine', dur: 0.038, gain: 0.026, filterFreq: 1800 });
+    this.tone({ freq: base * 1.65, type: 'triangle', dur: 0.028, delay: 0.012, gain: 0.014 });
+  }
+
+  cmdTick() {
+    this.noiseBurst({ freq: 2800 + Math.random() * 500, dur: 0.007, gain: 0.018, q: 2.8 });
+    this.tone({ freq: 620 + Math.random() * 140, type: 'square', dur: 0.012, gain: 0.012, filterFreq: 1400 });
+  }
+
+  wipeSequence() {
+    [480, 390, 310, 230, 165].forEach((f, idx) => {
+      this.tone({ freq: f, freqEnd: f * 0.72, type: 'sawtooth', dur: 0.11, delay: idx * 0.14, gain: 0.055, filterFreq: 880 });
+      this.noiseBurst({ freq: 1400 - idx * 180, dur: 0.05, delay: idx * 0.14, gain: 0.032, q: 1.5 });
+    });
   }
 
   click() {

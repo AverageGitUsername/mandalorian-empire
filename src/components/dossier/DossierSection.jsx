@@ -19,8 +19,10 @@ const DOSSIER_LOADER_LOGS = [
   { text: '> СВЕРКА КЛЮЧА ДОПУСКА VK-19BBY-MAMBA...', status: '[ ПОДТВЕРЖДЕНО ]', tone: 'ok' },
   { text: '> ДЕШИФРОВКА ПОЛЕВЫХ СЕГМЕНТОВ ВАР (22 → 19 ДБЯ)...', status: '[ ЧТЕНИЕ ]' },
   { text: '> ПОМЕЩЕНИЕ НЕУЧТЁННЫХ ФАКТОВ В КЛАСТЕР ЦЕНЗУРЫ...', status: '[ СКРЫТО ]' },
-  { text: '> СИНХРОНИЗАЦИЯ РЕГИСТРАТОРА BUY’CE И ТАЙМЛАЙНА...', status: '[ ГОТОВО ]', tone: 'ok' }
+  { text: '> СИНХРОНИЗАЦИЯ РЕГИСТРАТОРА BUY’CE И ТАЙМЛАЙНА...', status: '[ ГОТОВ ]', tone: 'ok' }
 ];
+
+const RECORDER_WAVE_BARS = [24, 52, 38, 76, 44, 88, 62, 30, 68, 92, 54, 40, 82, 46, 64, 34, 72, 48, 30, 56];
 
 export default function DossierSection({ isLoaded, onLoaded }) {
   const [recorderOpen, setRecorderOpen] = useState(false);
@@ -75,24 +77,38 @@ export default function DossierSection({ isLoaded, onLoaded }) {
 
           <div className="dossier-bento">
             <div className="dossier-articles">
-              {DOSSIER_CHAPTERS.map(chapter => (
-                <article className="dossier-block" key={chapter.id}>
+              {DOSSIER_CHAPTERS.map((chapter, idx) => (
+                <article className="tech-panel dossier-chapter-panel" key={chapter.id}>
+                  <div className="card-head">
+                    <span>{chapter.tag}</span>
+                    <span className="micro-stamp">СЕГМЕНТ 0{idx + 1}/04 · АРХИВ ИББ</span>
+                  </div>
+
                   <header className="dossier-heading">
-                    <span className="stencil-tag is-dark" style={{ alignSelf: 'flex-start' }}>{chapter.tag}</span>
                     <h2 className="dossier-title">{chapter.title}</h2>
                   </header>
 
-                  {chapter.paragraphs.map((segments, pIdx) => (
-                    <p className="dossier-p" key={pIdx}>
-                      {segments.map((seg, sIdx) =>
-                        typeof seg === 'string' ? (
-                          <span key={sIdx}>{seg}</span>
-                        ) : (
-                          <InlineDecrypt key={seg.id || sIdx} masked={seg.masked} revealed={seg.revealed} />
-                        )
-                      )}
-                    </p>
-                  ))}
+                  <div className="dossier-chapter-body">
+                    {chapter.paragraphs.map((segments, pIdx) => (
+                      <p className="dossier-p" key={pIdx}>
+                        {segments.map((seg, sIdx) =>
+                          typeof seg === 'string' ? (
+                            <span key={sIdx}>{seg}</span>
+                          ) : (
+                            <InlineDecrypt key={seg.id || sIdx} masked={seg.masked} revealed={seg.revealed} />
+                          )
+                        )}
+                      </p>
+                    ))}
+                  </div>
+
+                  <footer className="dossier-chapter-foot">
+                    <span className="micro-stamp">РЕВИЗИЯ: 19 ДБЯ · ЦЕЛОСТНОСТЬ 100%</span>
+                    <span className="dossier-foot-status">
+                      <span className="class-sq is-ok" aria-hidden="true" />
+                      <span>ВЕРИФИЦИРОВАНО</span>
+                    </span>
+                  </footer>
                 </article>
               ))}
             </div>
@@ -133,6 +149,23 @@ export default function DossierSection({ isLoaded, onLoaded }) {
                     </div>
                   ))}
                 </div>
+
+                <div className="recorder-cassette-box">
+                  <div className="recorder-cassette-top">
+                    <span>РЕГИСТРАТОР BUY’CE · КАССЕТА 01–04</span>
+                    <span className="micro-stamp">АУДИО/ЛОГ</span>
+                  </div>
+                  <div className="recorder-wave-preview" aria-hidden="true">
+                    {RECORDER_WAVE_BARS.map((h, i) => (
+                      <span
+                        key={i}
+                        className={`rwp-bar${i === 5 || i === 9 || i === 12 ? ' is-peak' : ''}`}
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
                 <TacButton
                   active
                   onClick={() => {
@@ -146,7 +179,7 @@ export default function DossierSection({ isLoaded, onLoaded }) {
 
               <div className="tech-panel psych-panel">
                 <div className="card-head">
-                  <span>ПСИХОПРОФИЛЬ И УЯЗВИМОСТИ · INTJ-T</span>
+                  <span>ПСИХОПРОФИЛЬ И УЯЗВИМОСТИ · СТРАТЕГ</span>
                   <span className="class-sq" aria-hidden="true" />
                 </div>
                 <div className="psych-list">

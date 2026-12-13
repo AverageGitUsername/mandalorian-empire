@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import holoMambaImg from '../../assets/holo-mamba.jpg';
 import { audioEngine } from '../../utils/audioEngine.js';
 import { ChamferBox } from './ChamferBox.jsx';
 import KarTaBeskar from './KarTaBeskar.jsx';
@@ -90,6 +91,17 @@ export default function SectionLoader({
       onDoubleClick={swallowPointer}
       onContextMenu={swallowPointer}
     >
+      <div className="sl-emblem-bg" aria-hidden="true">
+        <div className="sl-emblem-coin">
+          <img
+            src={holoMambaImg}
+            alt=""
+            className="sl-emblem-img"
+            draggable={false}
+          />
+        </div>
+      </div>
+
       <ChamferBox
         size="lg"
         variant={isAlert ? 'alert' : 'bone'}

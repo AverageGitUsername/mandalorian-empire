@@ -7,6 +7,41 @@ import MandoaGlyphs from './MandoaGlyphs.jsx';
 import SegmentedBar from './SegmentedBar.jsx';
 
 const HAS_INTRO_VIDEO = typeof __HAS_INTRO_VIDEO__ !== 'undefined' && __HAS_INTRO_VIDEO__;
+const HAS_TELEMETRY_VIDEO = typeof __HAS_TELEMETRY_VIDEO__ !== 'undefined' && __HAS_TELEMETRY_VIDEO__;
+
+function TelemetryBgVideo() {
+  const bgVideoRef = useRef(null);
+  const [failed, setFailed] = useState(false);
+
+  if (!HAS_TELEMETRY_VIDEO || failed) return null;
+
+  return (
+    <video
+      ref={bgVideoRef}
+      className="boot-telemetry-video"
+      src={`${import.meta.env.BASE_URL}media/telemetry-bg.mp4`}
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+      onTimeUpdate={e => {
+        const v = e.currentTarget;
+        // Source clip ends with ~9s of pure black after 58.2s; loop cleanly before fadeout
+        if (v.currentTime >= 58.2) {
+          v.currentTime = 0;
+          if (v.paused) v.play().catch(() => {});
+        }
+      }}
+      onEnded={e => {
+        const v = e.currentTarget;
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }}
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 const CONSOLE_STEPS = [
   { delay: 0, pct: 14, text: '> ПОДАЧА ПИТАНИЯ НА ЯДРО ДАТАПАДА · HWK-290...', status: '[ ОК ]', tone: 'ok' },
@@ -68,7 +103,6 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
   const [phase, setPhase] = useState('gate'); // 'gate' | 'cinema' | 'console'
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoMuted, setVideoMuted] = useState(false);
-  const [videoProgress, setVideoProgress] = useState(0);
   const [flashBurst, setFlashBurst] = useState(false);
 
   const [visibleLines, setVisibleLines] = useState(1);
@@ -83,6 +117,19 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
 
   const canPlayIntro = HAS_INTRO_VIDEO && !videoFailed;
 
+  // Lock page vertical scroll while BootScreen overlay is open
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return undefined;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [open]);
+
   // Initialize starting phase whenever BootScreen opens
   useEffect(() => {
     if (!open) return;
@@ -90,7 +137,6 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
     cinemaDoneRef.current = false;
     setExiting(false);
     setFlashBurst(false);
-    setVideoProgress(0);
     setVisibleLines(1);
     setProgress(14);
     setConsoleReady(false);
@@ -109,7 +155,6 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
     audioEngine.click();
     cinemaDoneRef.current = false;
     setVideoMuted(false);
-    setVideoProgress(0);
     setPhase(canPlayIntro ? 'cinema' : 'console');
   }, [phase, canPlayIntro]);
 
@@ -286,11 +331,15 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
         aria-modal="true"
         aria-label="Инициализация тактического датапада Вексиса Кир’ана"
       >
+        <TelemetryBgVideo />
+        <div className="boot-telemetry-vignette" aria-hidden="true" />
         <VisorReticleBg />
 
         <div className="boot-sigil-frame">
           <div className="boot-reticle" aria-hidden="true" />
-          <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+          <div className="boot-sigil-clip">
+            <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+          </div>
         </div>
 
         <ChamferBox size="lg" variant="bone" className="boot-gate-shell" innerClassName="boot-gate-panel">
@@ -338,12 +387,6 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
           playsInline
           preload="auto"
           muted={videoMuted}
-          onTimeUpdate={e => {
-            const v = e.currentTarget;
-            if (v.duration && Number.isFinite(v.duration)) {
-              setVideoProgress(Math.min(100, (v.currentTime / v.duration) * 100));
-            }
-          }}
           onEnded={() => finishCinemaToConsole(true)}
           onError={() => {
             setVideoFailed(true);
@@ -367,10 +410,6 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
         </div>
 
         <div className="boot-intro-hud-bottom">
-          <div className="boot-intro-progress" aria-hidden="true">
-            <div className="boot-intro-progress-fill" style={{ width: `${videoProgress}%` }} />
-          </div>
-
           <div className="boot-intro-controls">
             <button
               type="button"
@@ -401,11 +440,15 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
       aria-modal="true"
       aria-label="Калибровка Т-визора и разблокировка датапада"
     >
+      <TelemetryBgVideo />
+      <div className="boot-telemetry-vignette" aria-hidden="true" />
       <VisorReticleBg />
 
       <div className="boot-sigil-frame">
         <div className="boot-reticle" aria-hidden="true" />
-        <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+        <div className="boot-sigil-clip">
+          <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+        </div>
       </div>
 
       <ChamferBox size="lg" variant="bone" className="boot-console-shell" innerClassName="boot-console">

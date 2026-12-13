@@ -220,6 +220,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .mamba-sigil {
@@ -227,7 +228,7 @@ button {
   height: 100%;
   object-fit: contain;
   mix-blend-mode: screen;
-  filter: contrast(1.2) brightness(1.04);
+  filter: brightness(0.84) contrast(2.35);
   user-select: none;
   pointer-events: none;
 }
@@ -319,8 +320,8 @@ button {
 
 .azimuth-sub {
   font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.14em;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
   color: var(--ash-dim);
 }
 
@@ -363,6 +364,27 @@ button {
 .hw-toggle.is-muted {
   color: var(--ash-muted);
   border-color: var(--border);
+}
+
+.hw-toggle.is-reboot-alert {
+  border-color: var(--alert-bright);
+  background: linear-gradient(180deg, rgba(184, 56, 46, 0.42) 0%, rgba(110, 26, 20, 0.88) 100%);
+  color: var(--bone);
+  animation: rebootPulse 1.15s ease-in-out infinite;
+}
+
+.hw-toggle.is-reboot-alert:hover {
+  background: var(--alert-bright);
+  color: var(--bg-void);
+}
+
+@keyframes rebootPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 77, 66, 0.55), inset 0 0 8px rgba(212, 77, 66, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px 3px rgba(212, 77, 66, 0.78), inset 0 0 12px rgba(236, 233, 223, 0.25);
+  }
 }
 
 .hw-bgm {
@@ -551,6 +573,67 @@ button {
   display: inline;
 }
 
+/* Blackbox Breach State: Tab 7 turns crimson "ОШИБКА ДОСТУПА" */
+.deck-key.is-access-error,
+.deck-key.is-access-error:hover,
+.deck-key.is-access-error.active {
+  color: var(--bone);
+  border-color: var(--alert-bright);
+  background: linear-gradient(180deg, rgba(184, 56, 46, 0.48) 0%, #24100e 100%);
+}
+
+.deck-key.is-access-error .dk-bar,
+.deck-key.is-access-error:hover .dk-bar,
+.deck-key.is-access-error.active .dk-bar {
+  background: var(--alert-bright);
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.deck-key.is-access-error .dk-karta {
+  color: var(--alert-bright);
+}
+
+.dk-error-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffd7d2;
+}
+
+/* System Wipe Lockdown: All 8 navigation keys turn red; REBOOT pulses */
+.top-deck.is-lockdown {
+  border-bottom-color: rgba(184, 56, 46, 0.72);
+}
+
+.deck-key.is-lockdown-key,
+.deck-key.is-lockdown-key:hover,
+.deck-key.is-lockdown-key.active {
+  color: var(--alert-bright);
+  border-color: rgba(184, 56, 46, 0.58);
+  background: linear-gradient(180deg, rgba(184, 56, 46, 0.2) 0%, #160c0b 100%);
+  cursor: not-allowed;
+}
+
+.deck-key.is-lockdown-key .dk-bar,
+.deck-key.is-lockdown-key.active .dk-bar {
+  background: var(--alert);
+}
+
+.deck-key.is-lockdown-key .dk-karta {
+  color: var(--alert-bright);
+}
+
+.deck-key.is-lockdown-key.is-classified .dk-mask {
+  display: none;
+}
+
+.deck-key.is-lockdown-key.is-classified .dk-real {
+  display: inline;
+}
+
 /* ── MAIN CONTENT ── */
 .content {
   flex: 1;
@@ -580,6 +663,9 @@ button {
   height: 100%;
   transform-style: preserve-3d;
   animation: holoRotateY 24s linear infinite;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(49% at 50% 50%);
 }
 
 .holo-emblem-bg.is-paused .holo-emblem-spinner,
@@ -595,10 +681,11 @@ button {
 .holo-emblem-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.42);
   mix-blend-mode: screen;
-  opacity: 0.095;
-  filter: contrast(1.12);
+  opacity: 0.11;
+  filter: brightness(0.92) contrast(1.45);
 }
 
 .holo-emblem-scan {
@@ -708,8 +795,9 @@ button {
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    padding: 0 10px 4px;
+    padding: 4px 10px 6px;
     gap: 6px;
+    border-top: 1px solid var(--border);
   }
 
   .deck-keys-bar::-webkit-scrollbar {
@@ -722,5 +810,12 @@ button {
     padding: 8px 14px;
     scroll-snap-align: start;
     font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .hw-toggle {
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 11px;
   }
 }

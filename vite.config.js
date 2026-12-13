@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => ({
   define: {
     __HAS_PORTRAIT_VIDEO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'portrait.mp4'))),
     __HAS_AMBIENT_AUDIO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'ambient.mp3'))),
-    __HAS_INTRO_VIDEO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'intro.mp4')))
+    __HAS_INTRO_VIDEO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'intro.mp4'))),
+    __HAS_TELEMETRY_VIDEO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'telemetry-bg.mp4')))
   }
 }));

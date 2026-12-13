@@ -19,8 +19,8 @@ function handleChipPointerMove(event) {
   if (!rect.width || !rect.height) return;
   const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
   const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-  const rx = ((0.5 - py) * 11).toFixed(2);
-  const ry = ((px - 0.5) * 11).toFixed(2);
+  const rx = ((0.5 - py) * 12).toFixed(2);
+  const ry = ((px - 0.5) * 12).toFixed(2);
 
   el.style.setProperty('--rx', `${rx}deg`);
   el.style.setProperty('--ry', `${ry}deg`);
@@ -70,13 +70,29 @@ export default function ContactsSection() {
       </div>
 
       <div className="contacts-grid">
-        {CONTACTS_LIST.map(person => (
+        {CONTACTS_LIST.map((person, idx) => (
           <div
             key={person.id}
             className={`contact-chip-wrap${person.isReserve ? ' is-reserve' : ''}`}
+            onPointerEnter={
+              person.isReserve
+                ? undefined
+                : e => {
+                    if (e.pointerType !== 'touch') audioEngine.chipHover(idx);
+                  }
+            }
             onPointerMove={person.isReserve ? undefined : handleChipPointerMove}
             onPointerLeave={person.isReserve ? undefined : handleChipPointerLeave}
           >
+            {/* Extruded metallic slab depth plates visible on 3D tilt */}
+            {!person.isReserve && (
+              <>
+                <span className="chip-depth-layer layer-3" aria-hidden="true" />
+                <span className="chip-depth-layer layer-2" aria-hidden="true" />
+                <span className="chip-depth-layer layer-1" aria-hidden="true" />
+              </>
+            )}
+
             <ChamferBox
               size="md"
               className={`contact-shell${person.isReserve ? ' is-reserve' : ''}`}

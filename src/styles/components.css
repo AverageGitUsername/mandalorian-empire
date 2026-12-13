@@ -188,8 +188,8 @@
 
 .micro-stamp {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ash-dim);
 }
@@ -254,6 +254,13 @@
 .tac-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .tac-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
 }
 
 /* ── DISCRETE STAR WARS SEGMENTED METER BARS ── */
@@ -346,7 +353,7 @@
   margin-right: 8px;
 }
 
-/* ── BOOT SCREEN (VISOR.PNG SILHOUETTE + VARIANT A HARDWARE) ── */
+/* ── BOOT SCREEN (TELEMETRY VIDEO + VISOR.PNG SILHOUETTE + VARIANT A HARDWARE) ── */
 .boot-overlay {
   position: fixed;
   inset: 0;
@@ -360,12 +367,36 @@
   justify-content: center;
   padding: 20px;
   gap: 18px;
+  overflow: hidden;
   transition: opacity 260ms ease;
 }
 
 .boot-overlay.is-exiting {
   opacity: 0;
   pointer-events: none;
+}
+
+.boot-telemetry-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  opacity: 0.19;
+  filter: sepia(0.24) contrast(1.08) brightness(0.86);
+}
+
+.boot-telemetry-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 50%, rgba(9, 9, 8, 0.42) 0%, rgba(9, 9, 8, 0.2) 55%, rgba(6, 6, 5, 0.85) 100%);
 }
 
 .boot-visor-bg {
@@ -375,15 +406,34 @@
   height: 100%;
   pointer-events: none;
   opacity: 0.16;
+  z-index: 1;
 }
 
 .boot-sigil-frame {
   position: relative;
+  z-index: 2;
   width: 122px;
   height: 122px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.boot-sigil-clip {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(48% at 50% 50%);
+  background: #060605;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.boot-sigil-clip .mamba-sigil {
+  transform: scale(1.06);
 }
 
 .boot-reticle {
@@ -408,9 +458,10 @@
 
 .boot-console-shell {
   position: relative;
+  z-index: 2;
   width: min(92vw, 680px);
   --chamfer-border: var(--border-bone);
-  --chamfer-bg: rgba(20, 19, 17, 0.97);
+  --chamfer-bg: rgba(20, 19, 17, 0.96);
 }
 
 .boot-console {
@@ -492,10 +543,11 @@
 
 .boot-skip-hint {
   position: relative;
+  z-index: 2;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: var(--ash-dim);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  color: var(--ash-muted);
   text-transform: uppercase;
   text-align: center;
 }
@@ -771,20 +823,6 @@
   gap: 10px;
 }
 
-.boot-intro-progress {
-  width: 100%;
-  height: 2px;
-  background: rgba(236, 233, 223, 0.14);
-  overflow: hidden;
-}
-
-.boot-intro-progress-fill {
-  height: 100%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px rgba(78, 197, 230, 0.6);
-  transition: width 120ms linear;
-}
-
 .boot-intro-controls {
   display: flex;
   justify-content: space-between;
@@ -856,9 +894,10 @@
 
 .boot-gate-shell {
   position: relative;
+  z-index: 2;
   width: min(100%, 490px);
   --chamfer-border: var(--border-bone);
-  --chamfer-bg: rgba(20, 19, 17, 0.97);
+  --chamfer-bg: rgba(20, 19, 17, 0.96);
 }
 
 .boot-gate-panel {
@@ -887,26 +926,61 @@
 
 .boot-gate-sub {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: var(--ash-muted);
+  color: var(--ash-light);
   line-height: 1.5;
 }
 
 .section-loader-wrap {
-  min-height: 360px;
+  position: relative;
+  min-height: clamp(460px, 64dvh, 620px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(18px, 4vw, 44px) 0;
+  overflow: hidden;
   user-select: none;
   cursor: wait;
 }
 
+.sl-emblem-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sl-emblem-coin {
+  width: min(76vw, 520px);
+  height: min(76vw, 520px);
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(49% at 50% 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sl-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.42);
+  mix-blend-mode: screen;
+  opacity: 0.16;
+  filter: brightness(0.9) contrast(1.45);
+}
+
 .section-loader-shell {
+  position: relative;
+  z-index: 2;
   width: min(100%, 660px);
   --chamfer-border: var(--border-bone);
-  --chamfer-bg: var(--bg-panel);
+  --chamfer-bg: rgba(22, 21, 19, 0.94);
 }
 
 .section-loader-wrap.is-alert .section-loader-shell {
@@ -974,8 +1048,8 @@
   padding-top: 8px;
   border-top: 1px dashed var(--border);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   letter-spacing: 0.1em;
-  color: var(--ash-dim);
+  color: var(--ash-muted);
   text-align: center;
 }

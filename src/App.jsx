@@ -32,6 +32,8 @@ export default function App() {
   const [hotkeysOpen, setHotkeysOpen] = useState(false);
   const [decryptedIds, setDecryptedIds] = useState(() => new Set());
   const [loadedSections, setLoadedSections] = useState(() => new Set());
+  // 'locked' | 'breaching' | 'unlocked' | 'wiped'
+  const [blackboxAuth, setBlackboxAuth] = useState('locked');
 
   const markSectionLoaded = useCallback(sectionId => {
     setLoadedSections(prev => {
@@ -43,11 +45,18 @@ export default function App() {
   }, []);
 
   const handleSelectTab = useCallback(tabId => {
-    setActiveTab(prev => {
-      if (prev !== tabId) audioEngine.tabSwitch();
-      return tabId;
-    });
-  }, []);
+    if (blackboxAuth === 'wiped') {
+      audioEngine.alertPulse();
+      return;
+    }
+    if (tabId === 'blackbox' && blackboxAuth === 'locked') {
+      setBlackboxAuth('breaching');
+      audioEngine.alertPulse();
+    } else if (activeTab !== tabId) {
+      audioEngine.tabSwitch();
+    }
+    setActiveTab(tabId);
+  }, [activeTab, blackboxAuth]);
 
   const handleUnlockBoot = useCallback(() => {
     try {
@@ -62,6 +71,9 @@ export default function App() {
     } catch {}
     setIsReboot(true);
     setLoadedSections(new Set());
+    setDecryptedIds(new Set());
+    setBlackboxAuth('locked');
+    setActiveTab('profile');
     setBootOpen(true);
   }, []);
 
@@ -84,6 +96,11 @@ export default function App() {
       }
 
       if (event.key >= '1' && event.key <= '8' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (blackboxAuth === 'wiped') {
+          event.preventDefault();
+          audioEngine.alertPulse();
+          return;
+        }
         const tab = TABS[Number(event.key) - 1];
         if (tab) {
           event.preventDefault();
@@ -105,7 +122,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [bootOpen, handleSelectTab]);
+  }, [bootOpen, blackboxAuth, handleSelectTab]);
 
   const activeTabObj = TABS.find(t => t.id === activeTab) || TABS[0];
 
@@ -117,6 +134,7 @@ export default function App() {
 
       <TopDeck
         activeTab={activeTab}
+        blackboxAuth={blackboxAuth}
         onSelectTab={handleSelectTab}
         onOpenHotkeys={() => setHotkeysOpen(true)}
         onReboot={handleReboot}
@@ -143,7 +161,12 @@ export default function App() {
                 onLoaded={() => markSectionLoaded('dossier')}
               />
             )}
-            {activeTab === 'armory' && <ArmorySection />}
+            {activeTab === 'armory' && (
+              <ArmorySection
+                isLoaded={loadedSections.has('armory')}
+                onLoaded={() => markSectionLoaded('armory')}
+              />
+            )}
             {activeTab === 'operations' && (
               <OperationsSection
                 isLoaded={loadedSections.has('operations')}
@@ -159,8 +182,9 @@ export default function App() {
             )}
             {activeTab === 'blackbox' && (
               <BlackboxSection
-                isLoaded={loadedSections.has('blackbox')}
-                onLoaded={() => markSectionLoaded('blackbox')}
+                blackboxAuth={blackboxAuth}
+                onAuthSuccess={() => setBlackboxAuth('unlocked')}
+                onAuthWiped={() => setBlackboxAuth('wiped')}
                 decryptedIds={decryptedIds}
                 onToggleDecrypt={handleToggleDecrypt}
               />

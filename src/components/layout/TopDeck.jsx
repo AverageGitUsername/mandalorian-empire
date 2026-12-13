@@ -9,6 +9,7 @@ const AZIMUTH_TICKS = ['210°', '240°', 'W', '270°', '300°', '330°'];
 
 export default function TopDeck({
   activeTab,
+  blackboxAuth = 'locked',
   onSelectTab,
   onOpenHotkeys,
   onReboot
@@ -43,8 +44,14 @@ export default function TopDeck({
     audioEngine.setBgmVolume(next);
   };
 
+  const isWiped = blackboxAuth === 'wiped';
+  const isBreaching = blackboxAuth === 'breaching';
+
   return (
-    <header className="top-deck" aria-label="Аппаратная дека датапада">
+    <header
+      className={`top-deck${isWiped ? ' is-lockdown' : ''}`}
+      aria-label="Аппаратная дека датапада"
+    >
       {/* ROW 1: IDENTITY + AZIMUTH COMPASS + HARDWARE MINI-TOGGLES */}
       <div className="deck-top-row">
         <div className="deck-identity">
@@ -141,12 +148,12 @@ export default function TopDeck({
 
           <button
             type="button"
-            className="hw-toggle"
+            className={`hw-toggle${isWiped ? ' is-reboot-alert' : ''}`}
             onClick={() => {
               audioEngine.click();
               onReboot();
             }}
-            title="Повторить калибровку визора"
+            title={isWiped ? 'СИСТЕМА ЗАБЛОКИРОВАНА · ТРЕБУЕТСЯ РЕБУТ' : 'Повторить калибровку визора'}
           >
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
               <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" />
@@ -160,20 +167,32 @@ export default function TopDeck({
       <nav className="deck-keys-bar" aria-label="Разделы датапада">
         {TABS.map(tab => {
           const isActive = activeTab === tab.id;
+          const isAccessError = tab.id === 'blackbox' && isBreaching;
+          const isLockedDown = isWiped;
           return (
             <button
               key={tab.id}
               type="button"
-              className={`deck-key${isActive ? ' active' : ''}${tab.isClassified ? ' is-classified' : ''}`}
+              className={`deck-key${isActive ? ' active' : ''}${tab.isClassified ? ' is-classified' : ''}${isAccessError ? ' is-access-error' : ''}${isLockedDown ? ' is-lockdown-key' : ''}`}
               aria-current={isActive ? 'page' : undefined}
-              title={tab.isClassified ? 'СКРЫТЫЙ КОНТУР · НАВЕДИТЕ ДЛЯ РАСКРЫТИЯ' : `${tab.label} [${tab.num}]`}
+              title={
+                isLockedDown
+                  ? 'КОНТУР СТЁРТ · ТРЕБУЕТСЯ РЕБУТ'
+                  : isAccessError
+                    ? 'ОШИБКА ДОСТУПА · ТРЕБУЕТСЯ АВТОРИЗАЦИЯ'
+                    : tab.isClassified
+                      ? 'СКРЫТЫЙ КОНТУР · НАВЕДИТЕ ДЛЯ РАСКРЫТИЯ'
+                      : `${tab.label} [${tab.num}]`
+              }
               onMouseEnter={() => audioEngine.hover()}
               onClick={() => onSelectTab(tab.id)}
             >
               <span className="dk-bar" aria-hidden="true" />
               <span className="dk-inner">
                 {isActive && <KarTaBeskar size={10} className="dk-karta" />}
-                {tab.isClassified ? (
+                {isAccessError ? (
+                  <span className="dk-error-lbl">ОШИБКА ДОСТУПА</span>
+                ) : tab.isClassified ? (
                   <>
                     <span className="dk-mask">{tab.deckLabel}</span>
                     <span className="dk-real">{tab.deckRealLabel}</span>

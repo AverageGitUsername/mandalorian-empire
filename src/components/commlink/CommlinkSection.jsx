@@ -27,6 +27,7 @@ export default function CommlinkSection({ active }) {
   const [message, setMessage] = useState('');
   const [statusMsg, setStatusMsg] = useState({ text: '', isError: false });
   const [sending, setSending] = useState(false);
+  const [transmitSeq, setTransmitSeq] = useState(0);
   const [feed, setFeed] = useState(INITIAL_INTERCEPT_LOG);
 
   const relay = COMM_RELAYS.find(r => r.id === relayId) || COMM_RELAYS[0];
@@ -77,6 +78,7 @@ export default function CommlinkSection({ active }) {
       }
 
       audioEngine.transmit();
+      setTransmitSeq(s => s + 1);
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
@@ -139,7 +141,7 @@ export default function CommlinkSection({ active }) {
             <span style={{ color: 'var(--ash-light)' }}>{relay.freq}</span>
           </div>
 
-          <SubspaceRadar active={active} relay={relay} />
+          <SubspaceRadar active={active} relay={relay} transmitSeq={transmitSeq} />
 
           <div className="comm-telemetry">
             <div className="ni-spec-cell">
@@ -173,7 +175,7 @@ export default function CommlinkSection({ active }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 }}>
+        <div className="comm-right-col">
           <form className="tech-panel comm-console-panel" onSubmit={handleSubmit}>
             <div className="card-head">
               <span>ФОРМИРОВАНИЕ IC-ПАКЕТА /// КОНТРАКТ</span>
@@ -195,8 +197,8 @@ export default function CommlinkSection({ active }) {
                       setPriorityId(p.id);
                     }}
                   >
-                    <div style={{ fontWeight: 700 }}>{p.label}</div>
-                    <div style={{ fontSize: '0.5rem', opacity: 0.8 }}>{p.sub}</div>
+                    <div className="prio-main">{p.label}</div>
+                    <div className="prio-sub">{p.sub}</div>
                   </button>
                 ))}
               </div>

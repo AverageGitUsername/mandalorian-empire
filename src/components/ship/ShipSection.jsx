@@ -126,6 +126,7 @@ export default function ShipSection({ isLoaded, onLoaded }) {
 
                       {/* Corner Micro-Telemetry Stamps */}
                       <g
+                        className="ship-svg-stamps"
                         fontFamily="JetBrains Mono, monospace"
                         fontSize="11"
                         fill="#8e8a80"
@@ -208,18 +209,32 @@ export default function ShipSection({ isLoaded, onLoaded }) {
                 )}
               </ChamferBox>
 
-              <div className="node-btn-strip">
-                {SHIP_NODES.map((node, idx) => (
-                  <button
-                    key={node.id}
-                    type="button"
-                    className={`node-strip-btn${idx === selectedIdx && viewMode === 'exterior' ? ' active' : ''}`}
-                    onClick={() => selectNode(idx)}
+              {viewMode === 'exterior' ? (
+                <div className="node-btn-strip">
+                  {SHIP_NODES.map((node, idx) => (
+                    <button
+                      key={node.id}
+                      type="button"
+                      className={`node-strip-btn${idx === selectedIdx ? ' active' : ''}`}
+                      onClick={() => selectNode(idx)}
+                    >
+                      {node.num} · {node.short}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="ship-cockpit-foot">
+                  <span className="micro-stamp">РЕЖИМ КАБИНЫ · УЗЛЫ СХЕМЫ СКРЫТЫ</span>
+                  <TacButton
+                    onClick={() => {
+                      audioEngine.click();
+                      setViewMode('exterior');
+                    }}
                   >
-                    {node.num} · {node.short}
-                  </button>
-                ))}
-              </div>
+                    [ ◄ ВЕРНУТЬСЯ К СХЕМЕ КОРПУСА ]
+                  </TacButton>
+                </div>
+              )}
             </div>
 
             <aside className="tech-panel ship-inspector">

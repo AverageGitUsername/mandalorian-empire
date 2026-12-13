@@ -56,7 +56,7 @@ export default function ProfileSection({ active, decryptedCount, totalBlackbox }
           <SpectralDiag active={active} />
         </div>
 
-        {/* 2. CENTER COLUMN: PASSPORT + COGNITIVE INTJ-T MONITOR */}
+        {/* 2. CENTER COLUMN: PASSPORT + COGNITIVE STRATEGIST MONITOR */}
         <div className="center-col">
           <div className="tech-panel passport-panel">
             <div className="card-head">

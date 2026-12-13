@@ -10,7 +10,7 @@ const OPS_LOADER_LOGS = [
   { text: '> ЗАПРОС К ЖУРНАЛУ БОЕВЫХ ВЫХОДОВ (AAR) · 22–19 ДБЯ...', status: '[ АРХИВ ]' },
   { text: '> ПОДГРУЗКА ТЕЛЕМЕТРИИ КОНТРАКТОВ ВАР И ИББ...', status: '[ 14 ВЫХОДОВ ]' },
   { text: '> СВЕРКА БАЛЛИСТИКИ И ОТКЛОНЕНИЙ ОТ РАСЧЁТА...', status: '[ 4.2% ]', tone: 'ok' },
-  { text: '> ИЗВЛЕЧЕНИЕ РАЗБОРОВ ОШИБОК INTJ-T...', status: '[ ПРОТОКОЛ ]' },
+  { text: '> ИЗВЛЕЧЕНИЕ РАЗБОРОВ ОШИБОК (СТРАТЕГ)...', status: '[ ПРОТОКОЛ ]' },
   { text: '> ИНДЕКСАЦИЯ ЗАВЕРШЕНА. ЖУРНАЛ ГОТОВ.', status: '[ ГОТОВО ]', tone: 'ok' }
 ];
 
@@ -26,7 +26,7 @@ export default function OperationsSection({ isLoaded, onLoaded }) {
     <section aria-labelledby="ops-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>ХРОНИКА ПОЛЕВЫХ ВЫХОДОВ · САМОАНАЛИЗ INTJ-T</span>
+          <span>ХРОНИКА ПОЛЕВЫХ ВЫХОДОВ · САМОАНАЛИЗ СТРАТЕГА</span>
           <span className="pg-eyebrow-right">
             <MandoaGlyphs text="KOT" height={11} />
             <span>///</span>
@@ -121,15 +121,17 @@ export default function OperationsSection({ isLoaded, onLoaded }) {
                       ))}
                     </div>
 
-                    <div className="op-prose">
-                      {op.summary.map((p, idx) => (
-                        <p key={idx}>{p}</p>
-                      ))}
-                    </div>
+                    <div className="op-detail-grid">
+                      <div className="op-prose">
+                        {op.summary.map((p, idx) => (
+                          <p key={idx}>{p}</p>
+                        ))}
+                      </div>
 
-                    <div className="vex-review-box">
-                      <div className="vrb-head">[ РАЗБОР ОШИБОК / НЕУЧТЁННЫЕ ПЕРЕМЕННЫЕ ]</div>
-                      <p className="vrb-text">{op.selfReview}</p>
+                      <div className="vex-review-box">
+                        <div className="vrb-head">[ РАЗБОР ОШИБОК / НЕУЧТЁННЫЕ ПЕРЕМЕННЫЕ ]</div>
+                        <p className="vrb-text">{op.selfReview}</p>
+                      </div>
                     </div>
                   </div>
                 </div>

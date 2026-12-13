@@ -99,7 +99,7 @@ export default function ContactDialog({ contact, onClose }) {
         </div>
 
         <div className="vex-review-box" style={{ maxWidth: '100%' }}>
-          <div className="vrb-head">[ ЛИЧНАЯ ОЦЕНКА ВЕКСА · INTJ-T ]</div>
+          <div className="vrb-head">[ ЛИЧНАЯ ОЦЕНКА ВЕКСА · СТРАТЕГ ]</div>
           <p className="vrb-text">{contact.vexAssessment}</p>
         </div>
       </ChamferBox>
