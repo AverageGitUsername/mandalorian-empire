@@ -32,6 +32,7 @@ export default function CommlinkSection({ active }) {
 
   const relay = COMM_RELAYS.find(r => r.id === relayId) || COMM_RELAYS[0];
   const priority = COMM_PRIORITIES.find(p => p.id === priorityId) || COMM_PRIORITIES[0];
+  const isOffline = !DISCORD_WEBHOOK_URL;
 
   const { byteCount, packetHash } = useMemo(() => {
     const raw = `${relay.id}|${priority.id}|${sender}|${replyTag}|${message}`;
@@ -41,6 +42,7 @@ export default function CommlinkSection({ active }) {
 
   const handleSubmit = async event => {
     if (event) event.preventDefault();
+    if (isOffline) return;
     const cleanMsg = message.trim();
     const cleanSender = sender.trim() || 'НЕИЗВЕСТНЫЙ АБОНЕНТ';
 
@@ -176,13 +178,29 @@ export default function CommlinkSection({ active }) {
         </div>
 
         <div className="comm-right-col">
-          <form className="tech-panel comm-console-panel" onSubmit={handleSubmit}>
+          <form
+            className={`tech-panel comm-console-panel${isOffline ? ' is-offline' : ''}`}
+            onSubmit={handleSubmit}
+          >
             <div className="card-head">
-              <span>ФОРМИРОВАНИЕ ПАКЕТА /// КОНТРАКТ</span>
-              <span style={{ color: 'var(--bone)' }}>
-                {byteCount} БАЙТ · ХЭШ: {packetHash}
-              </span>
+              <span>ФОРМИРОВАНИЕ ПАКЕТА /// {isOffline ? 'НЕТ СВЯЗИ' : 'КОНТРАКТ'}</span>
+              {isOffline ? (
+                <span style={{ color: 'var(--alert-bright)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span className="class-sq" aria-hidden="true" />
+                  <span>НЕТ СВЯЗИ · ОФЛАЙН</span>
+                </span>
+              ) : (
+                <span style={{ color: 'var(--bone)' }}>
+                  {byteCount} БАЙТ · ХЭШ: {packetHash}
+                </span>
+              )}
             </div>
+
+            {isOffline && (
+              <div className="comm-offline-banner" role="status">
+                &gt; НЕТ НЕСУЩЕЙ ЧАСТОТЫ: шлюз ретрансляции отключён. Исходящая передача пакетов недоступна.
+              </div>
+            )}
 
             <div>
               <div className="data-lbl" style={{ marginBottom: '6px' }}>ПРИОРИТЕТ ПАКЕТА:</div>
@@ -191,6 +209,7 @@ export default function CommlinkSection({ active }) {
                   <button
                     key={p.id}
                     type="button"
+                    disabled={isOffline}
                     className={`prio-btn${p.alert ? ' is-alert' : ''}${p.id === priority.id ? ' active' : ''}`}
                     onClick={() => {
                       audioEngine.click();
@@ -210,6 +229,7 @@ export default function CommlinkSection({ active }) {
                 <input
                   id="comm-sender"
                   type="text"
+                  disabled={isOffline}
                   className="comm-input"
                   placeholder="Напр.: Брокер / Куратор..."
                   value={sender}
@@ -222,6 +242,7 @@ export default function CommlinkSection({ active }) {
                 <input
                   id="comm-reply"
                   type="text"
+                  disabled={isOffline}
                   className="comm-input"
                   placeholder="Частота или позывной..."
                   value={replyTag}
@@ -235,10 +256,11 @@ export default function CommlinkSection({ active }) {
               <input
                 id="comm-target"
                 type="text"
+                disabled={isOffline}
                 className="comm-input"
                 readOnly
-                value={`${relay.targetLabel} [${priority.label}]`}
-                style={{ color: 'var(--bone)' }}
+                value={isOffline ? 'НЕТ СВЯЗИ // ПЕРЕДАТЧИК ОТКЛЮЧЁН' : `${relay.targetLabel} [${priority.label}]`}
+                style={{ color: isOffline ? 'var(--alert-bright)' : 'var(--bone)' }}
               />
             </div>
 
@@ -247,6 +269,7 @@ export default function CommlinkSection({ active }) {
               <textarea
                 id="comm-msg"
                 rows={4}
+                disabled={isOffline}
                 className="comm-input"
                 placeholder="Введите текст сообщения (Ctrl + Enter для отправки)..."
                 value={message}
@@ -260,11 +283,20 @@ export default function CommlinkSection({ active }) {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-              <TacButton type="submit" active disabled={sending}>
-                {sending ? '[ ПЕРЕДАЧА... ]' : '[ ▸ ОТПРАВИТЬ ПАКЕТ ]'}
+              <TacButton
+                type="submit"
+                active={!isOffline}
+                danger={isOffline}
+                disabled={sending || isOffline}
+              >
+                {isOffline
+                  ? '[ ✕ НЕТ СВЯЗИ ]'
+                  : sending
+                    ? '[ ПЕРЕДАЧА... ]'
+                    : '[ ▸ ОТПРАВИТЬ ПАКЕТ ]'}
               </TacButton>
-              <span className="micro-stamp">
-                {DISCORD_WEBHOOK_URL ? 'ШЛЮЗ: ВНЕШНИЙ РЕТРАНСЛЯТОР' : 'ШЛЮЗ: ЛОКАЛЬНЫЙ БУФЕР'}
+              <span className="micro-stamp" style={isOffline ? { color: 'var(--alert-bright)' } : undefined}>
+                {isOffline ? 'ШЛЮЗ: НЕТ СВЯЗИ' : 'ШЛЮЗ: ВНЕШНИЙ РЕТРАНСЛЯТОР'}
               </span>
             </div>
 
