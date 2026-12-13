@@ -69,6 +69,7 @@ export default function App() {
     try {
       sessionStorage.removeItem(BOOT_SESSION_KEY);
     } catch {}
+    audioEngine.stopAmbient();
     setIsReboot(true);
     setLoadedSections(new Set());
     setDecryptedIds(new Set());
@@ -76,6 +77,22 @@ export default function App() {
     setActiveTab('profile');
     setBootOpen(true);
   }, []);
+
+  // Ensure ambient audio resumes after a page refresh when BootScreen was already unlocked in sessionStorage
+  useEffect(() => {
+    if (bootOpen) return undefined;
+    const resumeOnGesture = () => {
+      audioEngine.startAmbient();
+      window.removeEventListener('pointerdown', resumeOnGesture);
+      window.removeEventListener('keydown', resumeOnGesture);
+    };
+    window.addEventListener('pointerdown', resumeOnGesture, { once: true });
+    window.addEventListener('keydown', resumeOnGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', resumeOnGesture);
+      window.removeEventListener('keydown', resumeOnGesture);
+    };
+  }, [bootOpen]);
 
   const handleToggleDecrypt = useCallback(fileId => {
     setDecryptedIds(prev => {

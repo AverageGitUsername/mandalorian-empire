@@ -5,11 +5,12 @@
    ========================================================================== */
 
 const SFX_MUTE_KEY = 'mamba_sfx_muted';
-const BGM_VOL_KEY = 'mamba_bgm_vol';
-const DEFAULT_BGM_VOL = 22;
-const MAX_BGM_GAIN = 0.42;
+const BGM_VOL_KEY = 'kodashi_bgm_vol';
+const DEFAULT_BGM_VOL = 16;
+const MAX_BGM_GAIN = 0.28;
 
 const HAS_AMBIENT = typeof __HAS_AMBIENT_AUDIO__ !== 'undefined' && __HAS_AMBIENT_AUDIO__;
+const AMBIENT_FILE = typeof __AMBIENT_AUDIO_FILE__ !== 'undefined' && __AMBIENT_AUDIO_FILE__ ? __AMBIENT_AUDIO_FILE__ : 'ambient.mp3';
 
 function readStoredMute() {
   try {
@@ -254,13 +255,13 @@ class TacticalAudioEngine {
     return this.muted;
   }
 
-  /* ── OPTIONAL AMBIENT LOOP (/media/ambient.mp3) ── */
+  /* ── OPTIONAL AMBIENT LOOP (/media/ambient.*) ── */
   ensureBgmAudio() {
-    if (this.bgmAudio || this.bgmFailed || typeof Audio === 'undefined') return null;
+    if (this.bgmAudio || this.bgmFailed || typeof Audio === 'undefined' || !AMBIENT_FILE) return null;
     const base = import.meta.env.BASE_URL || '/';
-    const audio = new Audio(`${base}media/ambient.mp3`);
+    const audio = new Audio(`${base}media/${AMBIENT_FILE}`);
     audio.loop = true;
-    audio.preload = 'none';
+    audio.preload = 'metadata';
     audio.volume = 0;
     audio.addEventListener('error', () => {
       this.bgmFailed = true;
@@ -294,10 +295,16 @@ class TacticalAudioEngine {
     if (this.muted || this.bgmVol <= 0 || this.bgmFailed) return;
     const audio = this.ensureBgmAudio();
     if (!audio) return;
+    if (!audio.paused) return;
     const target = (this.bgmVol / 100) * MAX_BGM_GAIN;
     audio.play().then(() => {
-      if (!this.muted && this.bgmVol > 0) this.fadeAmbient(target, 900);
+      if (!this.muted && this.bgmVol > 0 && this.bgmWanted) this.fadeAmbient(target, 900);
     }).catch(() => {});
+  }
+
+  stopAmbient() {
+    this.bgmWanted = false;
+    this.fadeAmbient(0, 260, true);
   }
 
   setBgmVolume(pct) {

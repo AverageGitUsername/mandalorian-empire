@@ -18,7 +18,7 @@ export default function TopDeck({
     muted: audioEngine.isMuted(),
     bgmVol: audioEngine.getBgmVolume()
   });
-  const lastNonZeroVol = useRef(audioState.bgmVol > 0 ? audioState.bgmVol : 22);
+  const lastNonZeroVol = useRef(audioState.bgmVol > 0 ? audioState.bgmVol : 16);
 
   useEffect(() => {
     return audioEngine.subscribe(next => {
@@ -40,7 +40,7 @@ export default function TopDeck({
   };
 
   const handleBgmMute = () => {
-    const next = audioState.bgmVol > 0 ? 0 : lastNonZeroVol.current || 22;
+    const next = audioState.bgmVol > 0 ? 0 : lastNonZeroVol.current || 16;
     audioEngine.setBgmVolume(next);
   };
 
@@ -107,7 +107,7 @@ export default function TopDeck({
 
           <div
             className={`hw-bgm${audioState.muted || audioState.bgmVol === 0 ? ' is-off' : ''}`}
-            title="Фоновый эмбиент (public/media/ambient.mp3)"
+            title="Фоновый эмбиент"
           >
             <button
               type="button"
