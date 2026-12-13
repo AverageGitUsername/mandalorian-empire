@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import { CONTACTS_LIST } from '../../data/contacts.js';
+import { audioEngine } from '../../utils/audioEngine.js';
+import { ChamferBox } from '../layout/ChamferBox.jsx';
+import KarTaBeskar from '../layout/KarTaBeskar.jsx';
+import MandoaGlyphs from '../layout/MandoaGlyphs.jsx';
+import ContactDialog from './ContactDialog.jsx';
+
+function handleChipPointerMove(event) {
+  if (typeof window === 'undefined' || event.pointerType === 'touch') return;
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    window.matchMedia('(hover: none)').matches
+  ) {
+    return;
+  }
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+  const rx = ((0.5 - py) * 11).toFixed(2);
+  const ry = ((px - 0.5) * 11).toFixed(2);
+
+  el.style.setProperty('--rx', `${rx}deg`);
+  el.style.setProperty('--ry', `${ry}deg`);
+  el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+  el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+}
+
+function handleChipPointerLeave(event) {
+  const el = event.currentTarget;
+  el.style.setProperty('--rx', '0deg');
+  el.style.setProperty('--ry', '0deg');
+  el.style.setProperty('--mx', '50%');
+  el.style.setProperty('--my', '50%');
+}
+
+export default function ContactsSection() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <section aria-labelledby="contacts-heading">
+      <div className="pg-head">
+        <div className="pg-eyebrow">
+          <span>КАРТОТЕКА СОЮЗНИКОВ, КУРАТОРОВ И ЦЕЛЕЙ · 19 ДБЯ</span>
+          <span className="pg-eyebrow-right">
+            <MandoaGlyphs text="BUYCE" height={11} />
+            <span>///</span>
+            <span>CONTINGENCY // VARIABLES</span>
+          </span>
+        </div>
+        <div className="pg-title">
+          <h1 id="contacts-heading" style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0, display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+            <KarTaBeskar size={18} />
+            <span>Реестр Лиц (Переменные)</span>
+          </h1>
+          <ChamferBox size="sm" variant="bone" className="status-badge-shell">
+            <div className="status-badge">
+              <span className="class-sq is-bone" aria-hidden="true" />
+              <span>ЗАПИСЕЙ: 4 + 2 РЕЗЕРВ</span>
+            </div>
+          </ChamferBox>
+        </div>
+      </div>
+
+      <div className="notice-strip">
+        <strong>ПРИНЦИП УЧЁТА:</strong>
+        Векс оценивает людей через призму предсказуемости, полезности и потенциального риска. Два резервных слота оставлены под будущих соигроков или NPC в Discord-ТРП.
+      </div>
+
+      <div className="contacts-grid">
+        {CONTACTS_LIST.map(person => (
+          <div
+            key={person.id}
+            className={`contact-chip-wrap${person.isReserve ? ' is-reserve' : ''}`}
+            onPointerMove={person.isReserve ? undefined : handleChipPointerMove}
+            onPointerLeave={person.isReserve ? undefined : handleChipPointerLeave}
+          >
+            <ChamferBox
+              size="md"
+              className={`contact-shell${person.isReserve ? ' is-reserve' : ''}`}
+            >
+              <button
+                type="button"
+                className="contact-card"
+                disabled={Boolean(person.isReserve)}
+                onClick={() => {
+                  if (person.isReserve) return;
+                  audioEngine.ping(2);
+                  setSelected(person);
+                }}
+              >
+                {!person.isReserve && <div className="chip-glare" aria-hidden="true" />}
+
+                {/* Left Matte Metal Clamp Bar with Sculpted 3D Rivets (tablet2.png) */}
+                <div className="contact-clamp" aria-hidden="true">
+                  <span className="clamp-rivet" />
+                  <span className="clamp-mono">{person.monogram}</span>
+                  <span className="clamp-rivet" />
+                </div>
+
+                <div className="contact-body">
+                  <div>
+                    <div className="contact-name">{person.name}</div>
+                    <div className="contact-role">{person.faction}</div>
+                  </div>
+
+                  <div className="contact-protocol">
+                    {person.protocol}
+                  </div>
+
+                  <p className="contact-summary">{person.summary}</p>
+
+                  {!person.isReserve && (
+                    <div className="contact-mini-bars">
+                      <div className="cmb-cell">
+                        КОМПЕТ.
+                        <strong>{person.scores.competence}%</strong>
+                      </div>
+                      <div className="cmb-cell">
+                        ПРЕДСКАЗ.
+                        <strong>{person.scores.predictability}%</strong>
+                      </div>
+                      <div className="cmb-cell">
+                        УГРОЗА
+                        <strong style={person.scores.threat >= 70 ? { color: 'var(--alert-bright)' } : undefined}>
+                          {person.scores.threat}%
+                        </strong>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </button>
+            </ChamferBox>
+          </div>
+        ))}
+      </div>
+
+      <ContactDialog contact={selected} onClose={() => setSelected(null)} />
+    </section>
+  );
+}

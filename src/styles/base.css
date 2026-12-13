@@ -1,0 +1,726 @@
+/* ==========================================================================
+   BASE RESET, CHASSIS GRIP RAILS, TOP HARDWARE DECK & NOISE OVERLAY
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  background: var(--bg-void);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Brushed/scraped metal grain overlay across physical hardware */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.048;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(236, 233, 223, 0.25);
+  color: var(--bone);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hi);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ash-light);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hi) var(--bg-void);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── ROOT CHASSIS & WARM ASH COORDINATE GRID ── */
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  padding-inline: var(--rail-w);
+  position: relative;
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 65% 42% at 50% 0%, rgba(236, 233, 223, 0.04) 0%, transparent 64%),
+    linear-gradient(rgba(236, 233, 223, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 233, 223, 0.022) 1px, transparent 1px),
+    linear-gradient(rgba(196, 192, 181, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 192, 181, 0.014) 1px, transparent 1px);
+  background-size: auto, 192px 192px, 192px 192px, 48px 48px, 48px 48px;
+}
+
+/* ── LEFT & RIGHT RIBBED HARDWARE RAILS (DESKTOP > 1024PX) ── */
+.chassis-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--rail-w);
+  z-index: 50;
+  background: linear-gradient(90deg, #0b0b0a 0%, #191815 48%, #0e0d0c 100%);
+  border-color: var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.chassis-rail.is-left {
+  left: 0;
+  border-right: 1px solid var(--border-hi);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.75);
+}
+
+.chassis-rail.is-right {
+  right: 0;
+  border-left: 1px solid var(--border-hi);
+  box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.75);
+}
+
+.rail-rivet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6e6a60 0%, #2a2824 58%, #090908 100%);
+  border: 1px solid #090908;
+  box-shadow: 0 1px 0 rgba(236, 233, 223, 0.14);
+  flex-shrink: 0;
+}
+
+.rail-grip {
+  width: 12px;
+  height: 92px;
+  background: repeating-linear-gradient(
+    180deg,
+    #2e2c27 0px,
+    #2e2c27 2px,
+    #0a0a09 2px,
+    #0a0a09 6px
+  );
+  border-top: 1px solid var(--border-hi);
+  border-bottom: 1px solid var(--border-hi);
+}
+
+.rail-ticks {
+  width: 10px;
+  height: 130px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--ash-dim) 0px,
+    var(--ash-dim) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  opacity: 0.65;
+}
+
+.rail-glyph-slot {
+  writing-mode: vertical-rl;
+  color: var(--ash-dim);
+  opacity: 0.7;
+  padding: 6px 0;
+}
+
+/* ── TOP HARDWARE DECK (REPLACES LEFT SIDEBAR) ── */
+.top-deck {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background:
+    linear-gradient(180deg, #171614 0%, #100f0e 100%);
+  border-bottom: 1px solid var(--border-hi);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 233, 223, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.deck-top-row {
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: 8px clamp(12px, 2.2vw, 30px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.deck-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.deck-sigil-slot {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hi);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mamba-sigil {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: contrast(1.2) brightness(1.04);
+  user-select: none;
+  pointer-events: none;
+}
+
+.deck-id-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.deck-callsign-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.deck-callsign {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.12em;
+  color: var(--bone);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.deck-karta {
+  color: var(--ash-light);
+  flex-shrink: 0;
+}
+
+.deck-mandoa {
+  color: var(--ash-muted);
+  flex-shrink: 0;
+}
+
+.deck-subline {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--ash-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Center Rangefinder Azimuth Scale */
+.deck-azimuth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
+}
+
+.azimuth-track {
+  position: relative;
+  width: 100%;
+  padding: 3px 10px 5px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--ash-dim);
+}
+
+.azimuth-tick {
+  position: relative;
+  z-index: 1;
+}
+
+.azimuth-pointer {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--cyan);
+  transform: translateX(-50%);
+  transition: left 260ms var(--ease-tech);
+}
+
+.azimuth-sub {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  color: var(--ash-dim);
+}
+
+/* Right Hardware Mini-Toggles */
+.deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hw-toggle {
+  height: 30px;
+  padding: 0 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hi);
+  box-shadow: inset 0 1px 0 rgba(236, 233, 223, 0.08);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.hw-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+
+.hw-toggle:hover,
+.hw-toggle:focus-visible {
+  border-color: var(--bone);
+  background: var(--bg-elevated);
+  outline: none;
+}
+
+.hw-toggle.is-muted {
+  color: var(--ash-muted);
+  border-color: var(--border);
+}
+
+.hw-bgm {
+  height: 30px;
+  padding: 0 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hw-bgm.is-off {
+  opacity: 0.72;
+}
+
+.hw-bgm-btn {
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ash-light);
+}
+
+.hw-bgm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--bone) 0%,
+    var(--bone) var(--bgm-pct, 22%),
+    var(--border-hi) var(--bgm-pct, 22%),
+    var(--border-hi) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.hw-bgm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 11px;
+  background: var(--bone);
+  border: 1px solid var(--bg-void);
+}
+
+.hw-bgm-slider::-moz-range-thumb {
+  width: 9px;
+  height: 11px;
+  background: var(--bone);
+  border: 1px solid var(--bg-void);
+  border-radius: 0;
+}
+
+.hw-bgm-val {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--ash-muted);
+  min-width: 26px;
+  text-align: right;
+}
+
+/* Row 2: 8 Physical Mechanical Latch Keys */
+.deck-keys-bar {
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: 0 clamp(12px, 2.2vw, 30px);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  background: #0d0d0c;
+}
+
+.deck-key {
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-bottom: 2px solid #060605;
+  background: linear-gradient(180deg, #1b1a17 0%, #131210 100%);
+  padding: 8px 6px 9px;
+  color: var(--ash-muted);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.dk-bar {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: var(--border-hi);
+  transition: background-color 140ms ease;
+}
+
+.dk-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dk-karta {
+  color: var(--bone);
+  flex-shrink: 0;
+}
+
+.deck-key:hover {
+  color: var(--bone);
+  background: linear-gradient(180deg, #24221e 0%, #171613 100%);
+}
+
+.deck-key:hover .dk-bar {
+  background: var(--ash-light);
+}
+
+.deck-key.active {
+  color: var(--bone);
+  background: linear-gradient(180deg, #25231e 0%, #191815 100%);
+  border-color: var(--border-bone);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  transform: translateY(1px);
+}
+
+.deck-key.active .dk-bar {
+  background: var(--bone);
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.deck-key:focus-visible {
+  outline: 1px solid var(--bone);
+  outline-offset: -2px;
+}
+
+/* Masked 7th Latch Key */
+.deck-key.is-classified {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ash-dim);
+}
+
+.deck-key.is-classified .dk-real {
+  display: none;
+}
+
+.deck-key.is-classified:hover,
+.deck-key.is-classified.active {
+  color: var(--alert-bright);
+  border-color: rgba(184, 56, 46, 0.55);
+  background: linear-gradient(180deg, rgba(184, 56, 46, 0.16) 0%, #141110 100%);
+}
+
+.deck-key.is-classified:hover .dk-bar,
+.deck-key.is-classified.active .dk-bar {
+  background: var(--alert-bright);
+}
+
+.deck-key.is-classified.active .dk-karta {
+  color: var(--alert-bright);
+}
+
+.deck-key.is-classified:hover .dk-mask,
+.deck-key.is-classified.active .dk-mask {
+  display: none;
+}
+
+.deck-key.is-classified:hover .dk-real,
+.deck-key.is-classified.active .dk-real {
+  display: inline;
+}
+
+/* ── MAIN CONTENT ── */
+.content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── ROTATING HOLO-EMBLEM BACKGROUND (HOLO2.JPG) ── */
+.holo-emblem-bg {
+  position: fixed;
+  right: 42px;
+  bottom: 24px;
+  width: 310px;
+  height: 310px;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.holo-emblem-spinner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: holoRotateY 24s linear infinite;
+}
+
+.holo-emblem-bg.is-paused .holo-emblem-spinner,
+.holo-emblem-bg.is-paused .holo-emblem-scan {
+  animation-play-state: paused;
+}
+
+@keyframes holoRotateY {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.holo-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  opacity: 0.095;
+  filter: contrast(1.12);
+}
+
+.holo-emblem-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(236, 233, 223, 0.08) 0px,
+    rgba(236, 233, 223, 0.08) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mask-image: radial-gradient(circle, #000 40%, transparent 72%);
+  animation: holoShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes holoShimmer {
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 0.22; }
+}
+
+.holo-emblem-base {
+  position: absolute;
+  bottom: 10px;
+  width: 180px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(78, 197, 230, 0.16) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .holo-emblem-bg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-emblem-spinner,
+  .holo-emblem-scan {
+    animation: none;
+  }
+}
+
+.content-inner {
+  padding: 20px clamp(14px, 2.4vw, 34px) 52px;
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  container: terminal-content / inline-size;
+}
+
+.tab-panel {
+  animation: tabEnter 220ms var(--ease-tech);
+}
+
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── TABLET & MOBILE RESPONSIVE SHELL ── */
+@media (max-width: 1024px) {
+  #root {
+    padding-inline: 0;
+  }
+  .chassis-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .deck-top-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .deck-azimuth,
+  .deck-mandoa,
+  .deck-subline,
+  .hw-bgm,
+  .hw-reboot-txt {
+    display: none;
+  }
+
+  .deck-sigil-slot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .deck-callsign {
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+  }
+
+  .deck-keys-bar {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 0 10px 4px;
+    gap: 6px;
+  }
+
+  .deck-keys-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .deck-key {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    scroll-snap-align: start;
+    font-size: 0.78rem;
+  }
+}

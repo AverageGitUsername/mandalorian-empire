@@ -1,0 +1,185 @@
+/* ==========================================================================
+   DESIGN TOKENS · VARIANT A: «ВЫСКОБЛЕННЫЙ БЕСКАР И КОСТЬ» (19 BBY)
+   Used Future Mandalorian Hardware (No blue-slate SaaS, surgical cyan only)
+   ========================================================================== */
+
+:root {
+  /* Core Matte Charcoal & Milled Beskar Palette */
+  --bg-void:       #090908;
+  --bg-chassis:    #11100f;
+  --bg-panel:      #161513;
+  --bg-elevated:   #1e1d1a;
+  --bg-inset:      #0d0d0c;
+
+  /* Hardware Borders & Etched Steel */
+  --border:        #2c2a26;
+  --border-hi:     #48453e;
+  --border-bone:   rgba(236, 233, 223, 0.28);
+
+  /* Scraped Ash & Bone White */
+  --ash-dim:       #625f58;
+  --ash-muted:     #8e8a80;
+  --ash-light:     #c4c0b5;
+  --text:          #dedad0;
+  --bone:          #ece9df;
+
+  /* Surgical Optical Cyan (ONLY for sensors, reticle pointers, scope waves) */
+  --cyan:          #4ec5e6;
+  --cyan-bright:   #7ad8f2;
+  --cyan-dim:      rgba(78, 197, 230, 0.14);
+
+  /* Semantic Status Colors */
+  --alert:         #b8382e;
+  --alert-bright:  #d44d42;
+  --alert-dim:     rgba(184, 56, 46, 0.16);
+  --ok:            #5e8f68;
+  --ok-bright:     #7cb588;
+  --warn:          #b58d47;
+
+  /* 4-Tier Cyrillic Typography */
+  --font-display:   'Russo One', 'Segoe UI', sans-serif;
+  --font-condensed: 'Oswald', 'Segoe UI', sans-serif;
+  --font-mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans:      'IBM Plex Sans', 'Segoe UI', sans-serif;
+
+  /* 45-degree Chamfer Polygons (never combined directly with CSS border) */
+  --chamfer-sm:    polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  --chamfer-md:    polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --chamfer-lg:    polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+
+  --rail-w:        22px;
+  --ease-tech:     cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── DOUBLE-LAYER CHAMFERED FLANGED ARMOR PLATES (INTACT 45° BEVELS) ── */
+.chamfer-shell {
+  position: relative;
+  padding: 2px 1px;
+  background: linear-gradient(
+    180deg,
+    var(--chamfer-top, rgba(236, 233, 223, 0.24)) 0%,
+    var(--chamfer-border, var(--border-hi)) 16%,
+    #23211d 50%,
+    var(--chamfer-border, var(--border)) 86%,
+    #050504 100%
+  );
+  clip-path: var(--chamfer-clip, var(--chamfer-md));
+  transition: background 160ms ease;
+}
+
+.chamfer-shell.chamfer-sm {
+  --chamfer-clip: var(--chamfer-sm);
+  padding: 1.5px 1px;
+}
+
+.chamfer-shell.chamfer-lg {
+  --chamfer-clip: var(--chamfer-lg);
+}
+
+.chamfer-shell.is-bone {
+  --chamfer-top: rgba(236, 233, 223, 0.42);
+  --chamfer-border: var(--border-bone);
+}
+
+.chamfer-shell.is-alert {
+  --chamfer-top: rgba(212, 77, 66, 0.55);
+  --chamfer-border: rgba(184, 56, 46, 0.65);
+}
+
+.chamfer-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--chamfer-bg, var(--bg-panel));
+  clip-path: var(--chamfer-clip, var(--chamfer-md));
+  box-shadow:
+    inset 0 1px 0 rgba(236, 233, 223, 0.13),
+    inset 0 2px 0 rgba(236, 233, 223, 0.04),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.85);
+}
+
+/* Heavy Bolted Milled Beskar Armor Plate (tablet2.png stepped L-clamps + deep flanges) */
+.tech-panel {
+  position: relative;
+  background: linear-gradient(180deg, #191815 0%, var(--bg-panel) 18%, #131210 100%);
+  border-top: 3px solid var(--border-hi);
+  border-bottom: 3px solid #070706;
+  border-left: 1px solid #22201c;
+  border-right: 1px solid #22201c;
+  box-shadow:
+    inset 0 1px 0 rgba(236, 233, 223, 0.14),
+    inset 0 2px 0 rgba(236, 233, 223, 0.04),
+    inset 0 -1px 0 rgba(236, 233, 223, 0.04),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.72),
+    0 12px 26px rgba(0, 0, 0, 0.62);
+}
+
+/* Discontinuous stepped L-shaped corner clamps */
+.tech-panel::before,
+.tech-panel::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tech-panel::before {
+  top: -3px;
+  left: -1px;
+  border-top: 3px solid var(--bone);
+  border-left: 3px solid var(--ash-light);
+}
+
+.tech-panel::after {
+  bottom: -3px;
+  right: -1px;
+  border-bottom: 3px solid var(--ash-light);
+  border-right: 3px solid var(--bone);
+  opacity: 0.85;
+}
+
+/* Recessed Hardware Well (screens, meters, telemetry readouts) */
+.well-inset {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Registration Crosshairs (+) Helper */
+.reg-cross {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 4;
+  color: var(--ash-light);
+  opacity: 0.78;
+}
+
+.reg-cross::before,
+.reg-cross::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.reg-cross::before {
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.reg-cross::after {
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.reg-cross.tl { top: 7px; left: 7px; }
+.reg-cross.tr { top: 7px; right: 7px; }
+.reg-cross.bl { bottom: 7px; left: 7px; }
+.reg-cross.br { bottom: 7px; right: 7px; }
