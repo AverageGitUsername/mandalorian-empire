@@ -12,6 +12,7 @@ export default function TopDeck({
   blackboxAuth = 'locked',
   onSelectTab,
   onOpenHotkeys,
+  onOpenFullSheet,
   onReboot
 }) {
   const [audioState, setAudioState] = useState({
@@ -132,6 +133,23 @@ export default function TopDeck({
               {audioState.muted ? '0%' : `${audioState.bgmVol}%`}
             </span>
           </div>
+
+          <button
+            type="button"
+            className="hw-toggle is-sheet-btn"
+            onClick={() => {
+              audioEngine.click();
+              onOpenFullSheet();
+            }}
+            title="Полная анкета на одном листе (для проверки)"
+            aria-label="Полная анкета на одном листе"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden="true">
+              <path d="M3 2h7l3 3v9H3z" />
+              <path d="M5.5 7.5h5M5.5 10h5M5.5 12h3.5" />
+            </svg>
+            <span className="hw-sheet-txt">АНКЕТА</span>
+          </button>
 
           <button
             type="button"

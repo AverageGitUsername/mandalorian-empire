@@ -17,7 +17,7 @@ import RecorderDialog from './RecorderDialog.jsx';
 const DOSSIER_LOADER_LOGS = [
   { text: '> ЗАПРОС К ЗАШИФРОВАННОМУ АРХИВУ ИББ · 16:9 GrS...', status: '[ ПОДКЛЮЧЕНО ]' },
   { text: '> СВЕРКА КЛЮЧА ДОПУСКА VK-1609-RIM...', status: '[ ПОДТВЕРЖДЕНО ]', tone: 'ok' },
-  { text: '> ДЕШИФРОВКА ПОЛЕВЫХ СЕГМЕНТОВ ВАР (13:5 → 16:4 GrS)...', status: '[ ЧТЕНИЕ ]' },
+  { text: '> ДЕШИФРОВКА СЕГМЕНТОВ ВНЕШНЕГО КОЛЬЦА (ДО 16:4 GrS)...', status: '[ ЧТЕНИЕ ]' },
   { text: '> ПОМЕЩЕНИЕ НЕУЧТЁННЫХ ФАКТОВ В КЛАСТЕР ЦЕНЗУРЫ...', status: '[ СКРЫТО ]' },
   { text: '> СИНХРОНИЗАЦИЯ РЕГИСТРАТОРА BUY’CE И ХРОНИКИ...', status: '[ ГОТОВ ]', tone: 'ok' }
 ];
@@ -78,8 +78,8 @@ export default function DossierSection({ isLoaded, onLoaded }) {
           <div className="dossier-bento">
             <div className="dossier-ledger">
               <div className="dossier-ledger-bar">
-                <span>ЛИЧНОЕ ДЕЛО // VK-1609-RIM · КОПИЯ ИББ</span>
-                <span>04 РАЗДЕЛА · 13:5–16:9 GrS</span>
+                <span>ЛИЧНОЕ ДЕЛО // VK-1609-RIM · ПОЛНАЯ БИОГРАФИЯ</span>
+                <span>06 ГЛАВ · 11–16:9 GrS</span>
               </div>
 
               {DOSSIER_CHAPTERS.map((chapter, idx) => {

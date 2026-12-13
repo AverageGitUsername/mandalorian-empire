@@ -42,7 +42,7 @@ function AshSchematicSvg() {
         <text x="14" y="20" fill="#ece9df">АЛЬБЕДО: 0.08</text>
         <text x="218" y="20" fill="#4ec5e6">БЛИК: 0.0%</text>
         <text x="218" y="32" fill="#8e8a80">ЭМАЛЬ: СНЯТА</text>
-        <text x="115" y="65" fill="#ece9df" fontSize="7.2" letterSpacing="1.2">БЕСКАР · 4 ММ</text>
+        <text x="108" y="65" fill="#ece9df" fontSize="7.2" letterSpacing="1.2">ДЮРАСТАЛЬ · 4 ММ</text>
       </g>
     </svg>
   );

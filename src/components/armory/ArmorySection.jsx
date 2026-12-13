@@ -13,7 +13,7 @@ import WeaponIcon from './WeaponIcons.jsx';
 const ARMORY_LOADER_LOGS = [
   { text: '> ЗАПРОС К РЕЕСТРУ СНАРЯЖЕНИЯ И КОБУР · 16:9 GrS...', status: '[ ПОДКЛЮЧЕНО ]' },
   { text: '> ТЕСТ КАНАЛА НАРУЧЕЙ (ТЕРМИНАЛ + КЛЫКИ + ТРОС)...', status: '[ ЛИНК: OK ]', tone: 'ok' },
-  { text: '> КАЛИБРОВКА БАЛЛИСТИКИ 773 FIREPUNCHER (4 КОЛЬЦА)...', status: '[ 96% · ТОЧНО ]' },
+  { text: '> КАЛИБРОВКА БАЛЛИСТИКИ BLASTECH DLT-20A...', status: '[ 96% · ТОЧНО ]' },
   { text: '> СВЕРКА УРОВНЯ ЗАРЯДА РЕПУЛЬСОРНОГО РАНЦА...', status: '[ 88% · ТИХИЙ ]' },
   { text: '> АРСЕНАЛ И БОЕВЫЕ ПРЕСЕТЫ СИНХРОНИЗИРОВАНЫ.', status: '[ ГОТОВ ]', tone: 'ok' }
 ];
@@ -73,7 +73,7 @@ export default function ArmorySection({ isLoaded, onLoaded }) {
       {!isLoaded ? (
         <SectionLoader
           title="КАЛИБРОВКА АРСЕНАЛА И ВЫКЛАДОК"
-          subtitle="СВЕРКА БОЕКОМПЛЕКТА, НАРУЧЕЙ И БАЛЛИСТИКИ 773"
+          subtitle="СВЕРКА БОЕКОМПЛЕКТА, НАРУЧЕЙ И БАЛЛИСТИКИ DLT-20A"
           mandoa="KODASHI"
           logs={ARMORY_LOADER_LOGS}
           durationMs={2600}

@@ -1,6 +1,6 @@
 /**
  * High-detail tactical wireframe / blueprint schematic traced from src/assets/char.jpg
- * (Veksis Kyr'an · Beskar'gam + 773 Firepuncher, viewBox 0 0 400 500).
+ * (Veksis Kyr'an · Beskar'gam + BlasTech DLT-20A, viewBox 0 0 400 500).
  * Palette: Variant A ("Выскобленный бескар и кость") — bone/ash technical line-art
  * with surgical optical cyan ONLY on optics & right-vambrace mini-dataplate.
  */
@@ -361,7 +361,7 @@ export default function BeskarWireframeSvg({ selectedId }) {
         <circle cx="143.5" cy="191" r="1.1" fill="#7ad8f2" />
       </g>
 
-      {/* ── 773 FIREPUNCHER SNIPER RIFLE (FOREGROUND DIAGONAL ACROSS CHEST) ── */}
+      {/* ── BLASTECH DLT-20A SNIPER RIFLE (FOREGROUND DIAGONAL ACROSS CHEST) ── */}
       <g className="armor-rifle-layer">
         {/* Open Skeletonized Buttstock tucked near viewer-left shoulder */}
         <path

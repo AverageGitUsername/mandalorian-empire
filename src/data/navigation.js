@@ -24,7 +24,7 @@ export const TABS = [
     label: 'Арсенал и Выкладки',
     shortLabel: 'Арсенал',
     mandoa: 'KODASHI',
-    code: 'LOADOUT // 773'
+    code: 'LOADOUT // DLT-20A'
   },
   {
     id: 'operations',

@@ -776,6 +776,7 @@ button {
   .deck-mandoa,
   .deck-subline,
   .hw-bgm,
+  .hw-sheet-txt,
   .hw-reboot-txt {
     display: none;
   }
@@ -814,8 +815,8 @@ button {
   }
 
   .hw-toggle {
-    min-height: 38px;
-    min-width: 38px;
-    padding: 0 11px;
+    min-height: 36px;
+    min-width: 34px;
+    padding: 0 8px;
   }
 }

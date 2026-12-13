@@ -52,7 +52,7 @@ export default function ArmorSchematic() {
 
             {/* Bottom-Right */}
             <text x="376" y="463" textAnchor="end" fill="#c4c0b5" fontWeight="700">REPULSOR · 88%</text>
-            <text x="376" y="472" textAnchor="end">FLARE: 0 K · 773-LINK</text>
+            <text x="376" y="472" textAnchor="end">FLARE: 0 K · DLT-LINK</text>
             <rect x="332" y="476" width="44" height="2.4" fill="#23211d" />
             <rect x="340" y="476" width="36" height="2.4" fill="#ece9df" opacity="0.78" />
           </g>

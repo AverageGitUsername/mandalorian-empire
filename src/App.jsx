@@ -5,6 +5,7 @@ import { audioEngine } from './utils/audioEngine.js';
 import BootScreen from './components/layout/BootScreen.jsx';
 import Breadcrumbs from './components/layout/Breadcrumbs.jsx';
 import ChassisRails from './components/layout/ChassisRails.jsx';
+import FullSheetDialog from './components/layout/FullSheetDialog.jsx';
 import HotkeysDialog from './components/layout/HotkeysDialog.jsx';
 import LegalDialog from './components/layout/LegalDialog.jsx';
 import TopDeck from './components/layout/TopDeck.jsx';
@@ -31,6 +32,7 @@ export default function App() {
   const [isReboot, setIsReboot] = useState(false);
   const [activeTab, setActiveTab] = useState('profile');
   const [hotkeysOpen, setHotkeysOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const [decryptedIds, setDecryptedIds] = useState(() => new Set());
   const [loadedSections, setLoadedSections] = useState(() => new Set());
@@ -156,6 +158,7 @@ export default function App() {
         blackboxAuth={blackboxAuth}
         onSelectTab={handleSelectTab}
         onOpenHotkeys={() => setHotkeysOpen(true)}
+        onOpenFullSheet={() => setSheetOpen(true)}
         onReboot={handleReboot}
       />
 
@@ -229,6 +232,7 @@ export default function App() {
       </footer>
 
       <HotkeysDialog open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
+      <FullSheetDialog open={sheetOpen} onClose={() => setSheetOpen(false)} />
       <LegalDialog open={legalOpen} onClose={() => setLegalOpen(false)} />
     </>
   );

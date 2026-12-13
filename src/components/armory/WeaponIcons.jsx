@@ -1,43 +1,76 @@
 export default function WeaponIcon({ kind }) {
   switch (kind) {
-    /* 773 Firepuncher (_refs/icons/773.jpeg) — sniper + suppressor + 4 bone cooling rings + open stock */
+    /* BlasTech DLT-20A (_refs/icons/snip.png) — long perforated barrel shroud, large elevated sniper scope, flared funnel stock */
+    case 'dlt20a':
     case 'firepuncher':
       return (
         <svg className="w-icon-svg" viewBox="0 0 112 80" aria-hidden="true">
-          {/* Open skeletonized buttstock & lower strut */}
-          <path d="M98 37 L106 38 L106 58 L91 55 L86 48" fill="#1a1916" stroke="#c4c0b5" strokeWidth="1.35" />
-          <path d="M87 38 L104 38 L104 42 L87 42 Z" fill="#23211d" stroke="#c4c0b5" strokeWidth="1.2" />
-          <polygon points="89,42 101,42 101,53 90,51" fill="#0d0d0c" stroke="#625f58" strokeWidth="0.9" />
-          {/* Raked pistol grip */}
-          <polygon points="82,42 88,42 92,56 85,57" fill="#1e1d1a" stroke="#c4c0b5" strokeWidth="1.3" />
-          {/* Trigger & guard */}
-          <path d="M76 42 L82 42 L82 46 L77 46 Z" fill="none" stroke="#8e8a80" strokeWidth="1" />
-          {/* Upper stepped receiver & ribbed underbarrel power block */}
-          <polygon points="56,34 89,34 91,39 87,42 56,42" fill="#201f1b" stroke="#ece9df" strokeWidth="1.3" />
-          <polygon points="62,42 78,42 78,48 64,48 61,45" fill="#161513" stroke="#c4c0b5" strokeWidth="1.2" />
-          <line x1="65" y1="43" x2="65" y2="47" stroke="#625f58" strokeWidth="1" />
-          <line x1="69" y1="43" x2="69" y2="47" stroke="#625f58" strokeWidth="1" />
-          <line x1="73" y1="43" x2="73" y2="47" stroke="#625f58" strokeWidth="1" />
-          <circle cx="60" cy="45" r="1.4" fill="#c4c0b5" />
-          {/* Tapered handguard with 3 cooling vents */}
-          <polygon points="44,36 56,34 56,43 44,41" fill="#191815" stroke="#c4c0b5" strokeWidth="1.25" />
-          <circle cx="48" cy="37.5" r="0.8" fill="#ece9df" />
-          <circle cx="51" cy="37.5" r="0.8" fill="#ece9df" />
-          <circle cx="54" cy="37.5" r="0.8" fill="#ece9df" />
-          {/* Scope mounts & large long-range optic */}
-          <rect x="65" y="30" width="3" height="4" fill="#8e8a80" />
-          <rect x="77" y="30" width="3" height="4" fill="#8e8a80" />
-          <polygon points="59,24 67,25.5 79,25.5 85,24 85,30 79,28.8 67,28.8 59,30.5" fill="#1e1d1a" stroke="#ece9df" strokeWidth="1.3" />
-          <line x1="61" y1="25.5" x2="61" y2="29" stroke="#4ec5e6" strokeWidth="1.2" />
-          {/* Barrel neck & 4 iconic bone-white cooling rings */}
-          <rect x="30" y="36.8" width="14" height="3.2" fill="#11100f" stroke="#8e8a80" strokeWidth="1" />
-          <rect x="31.5" y="34.2" width="2.3" height="8.4" rx="0.6" fill="#ece9df" stroke="#090908" strokeWidth="0.6" />
-          <rect x="35" y="34.2" width="2.3" height="8.4" rx="0.6" fill="#ece9df" stroke="#090908" strokeWidth="0.6" />
-          <rect x="38.5" y="34.2" width="2.3" height="8.4" rx="0.6" fill="#ece9df" stroke="#090908" strokeWidth="0.6" />
-          <rect x="42" y="34.2" width="2.3" height="8.4" rx="0.6" fill="#ece9df" stroke="#090908" strokeWidth="0.6" />
-          {/* Long cylindrical front suppressor/stabilizer */}
-          <polygon points="5,35.5 26,35 30,36.8 30,40 26,41.8 5,41.3" fill="#1b1a17" stroke="#ece9df" strokeWidth="1.3" />
-          <rect x="8" y="37.6" width="5" height="1.6" rx="0.8" fill="#090908" stroke="#8e8a80" strokeWidth="0.7" />
+          {/* Flared DLT-20A rear funnel buttstock */}
+          <polygon
+            points="92,35 100,34 108,29 108,51 100,45 92,43"
+            fill="#1b1a17"
+            stroke="#ece9df"
+            strokeWidth="1.25"
+          />
+          <rect x="87" y="34" width="6" height="10" fill="#161513" stroke="#c4c0b5" strokeWidth="1.1" />
+          <circle cx="90" cy="39" r="2.2" fill="none" stroke="#8e8a80" strokeWidth="0.9" />
+
+          {/* Raked ribbed pistol grip & round trigger guard */}
+          <polygon points="75,45 81,45 88,61 82,62 74,48" fill="#1e1d1a" stroke="#ece9df" strokeWidth="1.2" />
+          <path d="M77,49 H82 M79,53 H84 M81,57 H86" stroke="#625f58" strokeWidth="0.9" />
+          <circle cx="71.5" cy="48.5" r="4.2" fill="#0d0d0c" stroke="#c4c0b5" strokeWidth="1.2" />
+          <path d="M71.5,45.5 Q70,48.5 72.5,51" fill="none" stroke="#ece9df" strokeWidth="1.2" />
+
+          {/* Heavy stepped central receiver + underbarrel power block */}
+          <polygon points="55,34 87,34 87,44 76,45 64,45 55,44" fill="#201f1b" stroke="#ece9df" strokeWidth="1.25" />
+          <polygon points="52,43 65,43 65,49 54,48 51,46" fill="#161513" stroke="#c4c0b5" strokeWidth="1.1" />
+          <rect x="57" y="36.5" width="7" height="4.5" fill="#11100f" stroke="#8e8a80" strokeWidth="0.85" />
+          <line x1="68" y1="37" x2="84" y2="37" stroke="#8e8a80" strokeWidth="1" />
+          <line x1="68" y1="41" x2="84" y2="41" stroke="#625f58" strokeWidth="0.9" />
+          <rect x="74" y="31" width="11" height="3" fill="#262420" stroke="#c4c0b5" strokeWidth="0.9" />
+
+          {/* Elevated DLT-20A long-range sniper optic + cyan objective lens glint */}
+          <rect x="49" y="29" width="12" height="5" fill="#1a1916" stroke="#c4c0b5" strokeWidth="1" />
+          <polygon
+            points="43,23 58,21 63,24 72,23 72,29 63,28 58,30 43,28"
+            fill="#1f1e1a"
+            stroke="#ece9df"
+            strokeWidth="1.25"
+          />
+          <rect x="38" y="24.5" width="5" height="2.4" fill="#2c2a26" stroke="#c4c0b5" strokeWidth="0.9" />
+          <line x1="44.5" y1="23.8" x2="44.5" y2="27.2" stroke="#4ec5e6" strokeWidth="1.3" />
+          <circle cx="56" cy="25.5" r="2" fill="#0d0d0c" stroke="#c4c0b5" strokeWidth="0.9" />
+
+          {/* Upper barrel rib along rear shroud */}
+          <rect x="27" y="32.5" width="28" height="2.6" fill="#1b1a17" stroke="#8e8a80" strokeWidth="0.9" />
+
+          {/* Long perforated cylindrical barrel shroud */}
+          <rect x="10" y="35" width="45" height="7.6" fill="#191815" stroke="#ece9df" strokeWidth="1.25" />
+          <g fill="#090908" stroke="#c4c0b5" strokeWidth="0.65">
+            <circle cx="14" cy="37.2" r="1.25" />
+            <circle cx="18.5" cy="37.2" r="1.25" />
+            <circle cx="23" cy="37.2" r="1.25" />
+            <circle cx="27.5" cy="37.2" r="1.25" />
+            <circle cx="32" cy="37.2" r="1.25" />
+            <circle cx="36.5" cy="37.2" r="1.25" />
+            <circle cx="41" cy="37.2" r="1.25" />
+            <circle cx="45.5" cy="37.2" r="1.25" />
+            <circle cx="50" cy="37.2" r="1.25" />
+
+            <circle cx="16.2" cy="40.4" r="1.25" />
+            <circle cx="20.7" cy="40.4" r="1.25" />
+            <circle cx="25.2" cy="40.4" r="1.25" />
+            <circle cx="29.7" cy="40.4" r="1.25" />
+            <circle cx="34.2" cy="40.4" r="1.25" />
+            <circle cx="38.7" cy="40.4" r="1.25" />
+            <circle cx="43.2" cy="40.4" r="1.25" />
+            <circle cx="47.7" cy="40.4" r="1.25" />
+            <circle cx="52.2" cy="40.4" r="1.25" />
+          </g>
+
+          {/* Fluted front muzzle dampener cap */}
+          <polygon points="4,36.2 10,35 10,42.6 4,41.4" fill="#23211d" stroke="#ece9df" strokeWidth="1.15" />
+          <line x1="7" y1="35.6" x2="7" y2="42" stroke="#8e8a80" strokeWidth="1" />
         </svg>
       );
 
@@ -173,33 +206,56 @@ export default function WeaponIcon({ kind }) {
         </svg>
       );
 
-    /* DC-15S (_refs/icons/dc15s.jpg) — Republic carbine, fluted barrel shroud, twin wire front sight, underfolded stock */
+    /* BlasTech EE-3 (_refs/icons/ee3.png mirrored left) — finned heavy barrel, slim twin-mount scope, Webley breech, thumbhole stock */
+    case 'ee3':
     case 'dc15s':
       return (
         <svg className="w-icon-svg" viewBox="0 0 112 80" aria-hidden="true">
-          {/* Rear receiver & upper block */}
-          <polygon points="56,28 104,28 104,38 66,38 63,41 56,41" fill="#1b1a17" stroke="#c4c0b5" strokeWidth="1.3" />
-          {/* Rear sight notch & side silver charge bar */}
-          <rect x="57" y="24" width="4" height="4" fill="#c4c0b5" />
-          <rect x="53" y="31" width="11" height="4" rx="1" fill="#2c2a26" stroke="#ece9df" strokeWidth="1" />
-          {/* Fluted heavy blaster barrel shroud */}
-          <rect x="10" y="29" width="46" height="9" fill="#161513" stroke="#ece9df" strokeWidth="1.3" />
-          <line x1="16" y1="32" x2="52" y2="32" stroke="#8e8a80" strokeWidth="1" />
-          <line x1="16" y1="35" x2="52" y2="35" stroke="#8e8a80" strokeWidth="1" />
-          <rect x="7" y="30.5" width="4" height="6" fill="#2c2a26" stroke="#c4c0b5" strokeWidth="1.1" />
-          {/* Twin curved wire front sight loop on barrel collar */}
-          <path d="M13,29 Q16,21 20,29" fill="none" stroke="#ece9df" strokeWidth="1.2" />
-          <path d="M15,29 Q18,22 21,29" fill="none" stroke="#8e8a80" strokeWidth="1" />
-          {/* Long folding stock folded horizontally beneath barrel */}
-          <rect x="26" y="40" width="40" height="3.2" fill="#262420" stroke="#c4c0b5" strokeWidth="1.1" />
-          <polygon points="8,39 30,40.5 30,44.5 9,45.5" fill="#191815" stroke="#ece9df" strokeWidth="1.2" />
-          <circle cx="67" cy="41.5" r="2.6" fill="#2c2a26" stroke="#c4c0b5" strokeWidth="1" />
-          {/* Trigger guard & curved trigger */}
-          <path d="M70,38 L81,38 L79,48 L69,48 Z" fill="#0d0d0c" stroke="#8e8a80" strokeWidth="1.2" />
-          {/* Forward-raked riveted pistol grip */}
-          <polygon points="81,38 93,38 87,62 77,60" fill="#1e1d1a" stroke="#ece9df" strokeWidth="1.3" />
-          <circle cx="85" cy="43" r="1.2" fill="#c4c0b5" />
-          <circle cx="83" cy="56" r="1.2" fill="#c4c0b5" />
+          {/* Flared EE-3 shoulder buttstock & hollow thumbhole frame */}
+          <path
+            d="M68,42 L77,40 L106,44 L105,60 L74,56 L66,57 L68,53 L74,53 Q77,48 74,43 L68,44 Z"
+            fill="#201f1b"
+            stroke="#ece9df"
+            strokeWidth="1.25"
+          />
+          <path d="M67,44 Q72,43 74,47 Q74,53 68,53 L65,53 Z" fill="#0d0d0c" stroke="#8e8a80" strokeWidth="0.9" />
+          <rect x="92" y="47" width="8" height="7" rx="1" fill="#161513" stroke="#8e8a80" strokeWidth="0.9" />
+          <circle cx="96" cy="50.5" r="1.8" fill="none" stroke="#c4c0b5" strokeWidth="0.8" />
+          <rect x="81" y="48.5" width="6" height="4.5" rx="1.5" fill="#161513" stroke="#8e8a80" strokeWidth="0.9" />
+
+          {/* Curved Webley-style pistol grip with diamond inlay */}
+          <polygon points="58,42 66,42 69,58 61,58 57,48" fill="#2c241e" stroke="#c4c0b5" strokeWidth="1.2" />
+          <polygon points="62.5,46 64.5,49.5 62.5,53 60.5,49.5" fill="#161513" stroke="#8e8a80" strokeWidth="0.8" />
+
+          {/* Round trigger guard & curved trigger */}
+          <circle cx="53.5" cy="48" r="4.5" fill="#0d0d0c" stroke="#c4c0b5" strokeWidth="1.2" />
+          <path d="M54,44.5 Q52.5,48 55,51" fill="none" stroke="#ece9df" strokeWidth="1.3" />
+
+          {/* Blocky Webley-style breech receiver & hammer spur */}
+          <polygon points="46,30 59,30 60,43 47,44" fill="#1f1e1a" stroke="#ece9df" strokeWidth="1.25" />
+          <path d="M59,34 L63,32 L62,36 L59,37 Z" fill="#c4c0b5" />
+          <circle cx="49" cy="41.5" r="1.3" fill="#c4c0b5" />
+
+          {/* Cylindrical collar & heavy finned EE-3 blaster barrel shroud */}
+          <rect x="37" y="31" width="10" height="12" fill="#1a1916" stroke="#c4c0b5" strokeWidth="1.2" />
+          <rect x="35" y="30.2" width="2.8" height="13.6" fill="#2c2a26" stroke="#ece9df" strokeWidth="1" />
+          <polygon points="10,32.2 35,31.2 35,42.8 10,41.8" fill="#191815" stroke="#ece9df" strokeWidth="1.25" />
+          <line x1="12" y1="34.5" x2="34" y2="34.5" stroke="#c4c0b5" strokeWidth="1.05" />
+          <line x1="12" y1="37" x2="34" y2="37" stroke="#8e8a80" strokeWidth="1.05" />
+          <line x1="12" y1="39.5" x2="34" y2="39.5" stroke="#c4c0b5" strokeWidth="1.05" />
+          <polygon points="6,34.5 10,32.5 10,41.5 6,39.5" fill="#23211d" stroke="#ece9df" strokeWidth="1.15" />
+
+          {/* Slim EE-3 top scope on twin mounting rings */}
+          <rect x="27" y="25.5" width="3" height="5.5" fill="#8e8a80" stroke="#c4c0b5" strokeWidth="0.7" />
+          <rect x="47" y="25.5" width="3" height="5" fill="#8e8a80" stroke="#c4c0b5" strokeWidth="0.7" />
+          <polygon
+            points="21,21.5 31,22.8 51,22.8 59,21.5 59,26.5 51,25.5 31,25.5 21,26.8"
+            fill="#1b1a17"
+            stroke="#ece9df"
+            strokeWidth="1.15"
+          />
+          <circle cx="38" cy="22.3" r="1.5" fill="#c4c0b5" />
+          <line x1="22.5" y1="22.6" x2="22.5" y2="25.6" stroke="#4ec5e6" strokeWidth="1.2" />
         </svg>
       );
 

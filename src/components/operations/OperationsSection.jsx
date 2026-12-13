@@ -8,7 +8,7 @@ import SectionLoader from '../layout/SectionLoader.jsx';
 
 const OPS_LOADER_LOGS = [
   { text: '> ЗАПРОС К ЖУРНАЛУ БОЕВЫХ ВЫХОДОВ (AAR) · 13:5–16:9 GrS...', status: '[ АРХИВ ]' },
-  { text: '> ПОДГРУЗКА ТЕЛЕМЕТРИИ КОНТРАКТОВ ВАР И ИББ...', status: '[ 14 ВЫХОДОВ ]' },
+  { text: '> ПОДГРУЗКА ТЕЛЕМЕТРИИ КОНТРАКТОВ КОЛЬЦА И ИББ...', status: '[ 14 ВЫХОДОВ ]' },
   { text: '> СВЕРКА БАЛЛИСТИКИ И ОТКЛОНЕНИЙ ОТ РАСЧЁТА...', status: '[ 4.2% ]', tone: 'ok' },
   { text: '> ИЗВЛЕЧЕНИЕ РАЗБОРОВ ОТКЛОНЕНИЙ (КОДАШИ)...', status: '[ ПРОТОКОЛ ]' },
   { text: '> ИНДЕКСАЦИЯ ЗАВЕРШЕНА. ЖУРНАЛ ГОТОВ.', status: '[ ГОТОВО ]', tone: 'ok' }
@@ -41,7 +41,7 @@ export default function OperationsSection({ isLoaded, onLoaded }) {
           <ChamferBox size="sm" variant="bone" className="status-badge-shell">
             <div className="status-badge">
               <span className="class-sq is-bone" aria-hidden="true" />
-              <span>ОТЧЁТНОСТЬ: ВАР → ИББ</span>
+              <span>ОТЧЁТНОСТЬ: КОЛЬЦО → ИББ</span>
             </div>
           </ChamferBox>
         </div>
