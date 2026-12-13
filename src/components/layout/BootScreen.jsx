@@ -334,7 +334,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
         <video
           ref={videoRef}
           className="boot-intro-video"
-          src="/media/intro.mp4"
+          src={`${import.meta.env.BASE_URL}media/intro.mp4`}
           playsInline
           preload="auto"
           muted={videoMuted}

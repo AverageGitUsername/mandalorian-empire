@@ -234,7 +234,8 @@ class TacticalAudioEngine {
   /* ── OPTIONAL AMBIENT LOOP (/media/ambient.mp3) ── */
   ensureBgmAudio() {
     if (this.bgmAudio || this.bgmFailed || typeof Audio === 'undefined') return null;
-    const audio = new Audio('/media/ambient.mp3');
+    const base = import.meta.env.BASE_URL || '/';
+    const audio = new Audio(`${base}media/ambient.mp3`);
     audio.loop = true;
     audio.preload = 'none';
     audio.volume = 0;

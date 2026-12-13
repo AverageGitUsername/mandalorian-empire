@@ -64,7 +64,7 @@ export default function PortraitFeed({ active }) {
           <video
             ref={videoRef}
             className="portrait-video"
-            src="/media/portrait.mp4"
+            src={`${import.meta.env.BASE_URL}media/portrait.mp4`}
             autoPlay
             loop
             playsInline

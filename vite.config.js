@@ -7,7 +7,8 @@ import react from '@vitejs/plugin-react';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const mediaDir = path.join(rootDir, 'public', 'media');
 
-export default defineConfig(() => ({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/mandalorian-empire/' : '/',
   plugins: [react()],
   define: {
     __HAS_PORTRAIT_VIDEO__: JSON.stringify(fs.existsSync(path.join(mediaDir, 'portrait.mp4'))),
