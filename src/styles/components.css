@@ -1053,3 +1053,128 @@
   color: var(--ash-muted);
   text-align: center;
 }
+
+
+/* ── BOTTOM-LEFT LEGAL & CREDITS DOCK + MODAL ── */
+.legal-dock {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  margin-top: -28px;
+  padding: 0 clamp(14px, 2.4vw, 34px) 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.legal-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: rgba(13, 13, 12, 0.82);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ash-muted);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.legal-dock-btn:hover,
+.legal-dock-btn:focus-visible {
+  color: var(--bone);
+  border-color: var(--border-hi);
+  background: rgba(24, 23, 20, 0.94);
+  outline: none;
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legal-block {
+  padding: 12px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border-hi);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-block-head {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+  text-transform: uppercase;
+}
+
+.legal-p {
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: var(--text);
+  margin: 0;
+}
+
+.legal-p-en {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ash-muted);
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+}
+
+.legal-credit-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--text);
+}
+
+.legal-credit-list code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ash-light);
+}
+
+.legal-link {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(78, 197, 230, 0.45);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.legal-link:hover,
+.legal-link:focus-visible {
+  color: var(--bone);
+  border-bottom-color: var(--bone);
+  outline: none;
+}
+
+.legal-contact-box {
+  margin-top: 2px;
+  padding: 8px 10px;
+  background: rgba(9, 9, 8, 0.7);
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ash-light);
+}

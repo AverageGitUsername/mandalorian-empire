@@ -6,6 +6,7 @@ import BootScreen from './components/layout/BootScreen.jsx';
 import Breadcrumbs from './components/layout/Breadcrumbs.jsx';
 import ChassisRails from './components/layout/ChassisRails.jsx';
 import HotkeysDialog from './components/layout/HotkeysDialog.jsx';
+import LegalDialog from './components/layout/LegalDialog.jsx';
 import TopDeck from './components/layout/TopDeck.jsx';
 import ProfileSection from './components/profile/ProfileSection.jsx';
 import DossierSection from './components/dossier/DossierSection.jsx';
@@ -30,6 +31,7 @@ export default function App() {
   const [isReboot, setIsReboot] = useState(false);
   const [activeTab, setActiveTab] = useState('profile');
   const [hotkeysOpen, setHotkeysOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
   const [decryptedIds, setDecryptedIds] = useState(() => new Set());
   const [loadedSections, setLoadedSections] = useState(() => new Set());
   // 'locked' | 'breaching' | 'unlocked' | 'wiped'
@@ -213,7 +215,21 @@ export default function App() {
         </div>
       </main>
 
+      <footer className="legal-dock" aria-label="Правовая информация и источники">
+        <button
+          type="button"
+          className="legal-dock-btn"
+          onClick={() => {
+            audioEngine.click();
+            setLegalOpen(true);
+          }}
+        >
+          [ © LEGAL // CREDITS ]
+        </button>
+      </footer>
+
       <HotkeysDialog open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
+      <LegalDialog open={legalOpen} onClose={() => setLegalOpen(false)} />
     </>
   );
 }
