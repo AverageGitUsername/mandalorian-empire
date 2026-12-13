@@ -15,7 +15,7 @@ export const TABS = [
     label: 'Досье и Хроника',
     shortLabel: 'Досье',
     mandoa: 'VEKSIS',
-    code: 'ARCH // 19-BBY'
+    code: 'ARCH // 16-GRS'
   },
   {
     id: 'armory',
@@ -23,7 +23,7 @@ export const TABS = [
     deckLabel: '03 АРСЕНАЛ',
     label: 'Арсенал и Выкладки',
     shortLabel: 'Арсенал',
-    mandoa: 'MAMBA',
+    mandoa: 'KODASHI',
     code: 'LOADOUT // 773'
   },
   {
@@ -42,7 +42,7 @@ export const TABS = [
     deckLabel: '05 ЛИЦА',
     label: 'Реестр Лиц',
     shortLabel: 'Переменные',
-    mandoa: 'BUYCE',
+    mandoa: 'ARUE',
     code: 'VAR // MATRIX'
   },
   {
@@ -51,20 +51,20 @@ export const TABS = [
     deckLabel: '06 БОРТ',
     label: 'Борт · HWK-290',
     shortLabel: 'Борт',
-    mandoa: 'VEX',
-    code: 'БОРТ // HWK-290'
+    mandoa: 'TRAAT',
+    code: 'SHIP // HWK-290'
   },
   {
     id: 'blackbox',
     num: 7,
     deckLabel: '07 [ ░░░ ]',
     deckRealLabel: '07 ЧЁРНЫЙ ЯЩИК',
-    label: 'Чёрный ящик · План Б',
+    label: 'Чёрный ящик · Cin Vhetin',
     maskedLabel: '[ ░░░ ]',
     shortLabel: 'Чёрный ящик',
     isClassified: true,
-    mandoa: 'PLANB',
-    code: 'BLK-BOX // PLAN-B'
+    mandoa: 'CIN',
+    code: 'BLK-BOX // CIN-VHE'
   },
   {
     id: 'commlink',
@@ -72,7 +72,7 @@ export const TABS = [
     deckLabel: '08 КОМЛИНК',
     label: 'Шифрованный Комлинк',
     shortLabel: 'Комлинк',
-    mandoa: 'VEX',
+    mandoa: 'KODASHI',
     code: 'COMM // SUBSPACE'
   }
 ];

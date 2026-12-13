@@ -100,33 +100,76 @@ export default function WeaponIcon({ kind }) {
         </svg>
       );
 
-    /* Kinetic Slugthrower — heavy Star Wars matte-steel slug pistol with dark-brown bakelite grip */
+    /* Kelvarek KD-30 "Dissuader" (_refs/icons/Slug.png mirrored left) — heavy shroud, 10-slot ribs, twin vented underbarrel, brown ribbed grip w/ 2 pins */
     case 'slugthrower':
       return (
         <svg className="w-icon-svg" viewBox="0 0 112 80" aria-hidden="true">
-          {/* Heavy squared upper slide & front muzzle */}
-          <polygon points="16,24 88,24 91,27 91,34 16,34" fill="#23211d" stroke="#ece9df" strokeWidth="1.35" />
-          <rect x="8" y="26.5" width="8" height="5.5" fill="#161513" stroke="#c4c0b5" strokeWidth="1.2" />
-          {/* Front & rear iron sights */}
-          <polygon points="20,20 25,20 26,24 20,24" fill="#c4c0b5" />
-          <polygon points="81,20 86,20 86,24 80,24" fill="#c4c0b5" />
-          {/* Ejection port & slide serrations */}
-          <rect x="44" y="25.5" width="14" height="4" fill="#0d0d0c" stroke="#8e8a80" strokeWidth="0.9" />
-          <line x1="72" y1="26" x2="72" y2="32" stroke="#8e8a80" strokeWidth="1" />
-          <line x1="75" y1="26" x2="75" y2="32" stroke="#8e8a80" strokeWidth="1" />
-          <line x1="78" y1="26" x2="78" y2="32" stroke="#8e8a80" strokeWidth="1" />
-          {/* Lower frame & recoil block */}
-          <polygon points="22,34 86,34 86,41 55,41 52,38 22,38" fill="#191815" stroke="#8e8a80" strokeWidth="1.2" />
-          {/* Trigger guard & curved trigger */}
-          <path d="M56,38 L71,38 L70,48 L56,48 Z" fill="#0d0d0c" stroke="#8e8a80" strokeWidth="1.2" />
-          <path d="M62,39 Q60,44 64,47" fill="none" stroke="#ece9df" strokeWidth="1.4" />
-          {/* Exposed hammer */}
-          <path d="M89,25 L95,22 L94,28 L89,29 Z" fill="#c4c0b5" />
-          {/* Dark-brown bakelite grip + subtle vertical panels */}
-          <polygon points="73,37 86,37 94,65 78,66 72,48" fill="#5e3824" stroke="#c4c0b5" strokeWidth="1.3" />
-          <polygon points="77,42 84,42 89,61 81,62" fill="#4a2b1a" stroke="#8e6248" strokeWidth="0.8" />
-          <circle cx="80" cy="40" r="1.4" fill="#c4c0b5" />
-          <rect x="78" y="65" width="16" height="4" fill="#2c2a26" stroke="#8e8a80" strokeWidth="1" />
+          {/* Protruding front barrel muzzle & angular front sight */}
+          <rect x="7" y="25.5" width="6" height="7" fill="#161513" stroke="#ece9df" strokeWidth="1.2" />
+          <polygon points="14,19 18,19 19,22 14,22" fill="#c4c0b5" />
+
+          {/* Swept lower frame arch curving from heavy underbarrel into trigger guard */}
+          <path
+            d="M15,38 L46,38 L78,38 L75,41 L60,41 Q50,41 44,48 L36,56 L19,56 L15,52 Z"
+            fill="#161513"
+            stroke="#c4c0b5"
+            strokeWidth="1.2"
+          />
+
+          {/* Two-tiered forward underbarrel lugs with 3 vertical vents on each tier */}
+          <polygon points="14,39 45,39 41,46 14,46" fill="#1b1a17" stroke="#8e8a80" strokeWidth="1.05" />
+          <polygon points="16,47 39,47 35,53.5 18,53.5" fill="#1b1a17" stroke="#8e8a80" strokeWidth="1.05" />
+          {/* Front vents (tier 1 & tier 2) */}
+          <line x1="17.5" y1="40.5" x2="17.5" y2="44.5" stroke="#ece9df" strokeWidth="1.05" />
+          <line x1="20.5" y1="40.5" x2="20.5" y2="44.5" stroke="#ece9df" strokeWidth="1.05" />
+          <line x1="23.5" y1="40.5" x2="23.5" y2="44.5" stroke="#ece9df" strokeWidth="1.05" />
+          <line x1="19" y1="48.5" x2="19" y2="52" stroke="#c4c0b5" strokeWidth="1.05" />
+          <line x1="22" y1="48.5" x2="22" y2="52" stroke="#c4c0b5" strokeWidth="1.05" />
+          <line x1="25" y1="48.5" x2="25" y2="52" stroke="#c4c0b5" strokeWidth="1.05" />
+
+          {/* Bulky front barrel shroud with 10-ribbed rectangular cooling window */}
+          <polygon points="12,22 46,22 47,38 12,38" fill="#1f1e1a" stroke="#ece9df" strokeWidth="1.35" />
+          <line x1="14" y1="24.5" x2="44" y2="24.5" stroke="#8e8a80" strokeWidth="0.9" />
+          <rect x="16" y="26.5" width="26" height="6.5" fill="#0d0d0c" stroke="#c4c0b5" strokeWidth="1" />
+          <path
+            d="M18.6,26.5 V33 M21.2,26.5 V33 M23.8,26.5 V33 M26.4,26.5 V33 M29,26.5 V33 M31.6,26.5 V33 M34.2,26.5 V33 M36.8,26.5 V33 M39.4,26.5 V33"
+            stroke="#c4c0b5"
+            strokeWidth="0.85"
+          />
+
+          {/* Stepped rear receiver / slide + top sight rail + rear tang bevel */}
+          <polygon points="46,24 94,24 97,29 94,35 76,38 46,38" fill="#23211d" stroke="#ece9df" strokeWidth="1.3" />
+          {/* Raised middle top rail */}
+          <polygon points="56,21 71,21 72,24 55,24" fill="#2c2a26" stroke="#ece9df" strokeWidth="1.1" />
+          {/* Small rear sight block & pin */}
+          <polygon points="87,22 93,22 94,24 86,24" fill="#c4c0b5" />
+          <circle cx="91" cy="26.5" r="1.1" fill="#ece9df" />
+          {/* Longitudinal beveled ridge along rear slide */}
+          <polygon points="48,28 89,28 92,31.2 89,34 48,34" fill="#161513" stroke="#8e8a80" strokeWidth="1" />
+          <line x1="49" y1="31" x2="88" y2="31" stroke="#625f58" strokeWidth="0.9" />
+
+          {/* Angular trapezoidal trigger guard & curved trigger */}
+          <polygon points="61,38 76,38 74,47.5 64,47.5" fill="#0d0d0c" stroke="#c4c0b5" strokeWidth="1.25" />
+          <path d="M68,39 Q65.5,43.5 69.5,46.8" fill="none" stroke="#ece9df" strokeWidth="1.5" />
+
+          {/* Raked dark-brown composite/synthwood grip with horizontal ribs & 2 light pins */}
+          <polygon
+            points="75,38 89,38 100,60 85,64 74,47"
+            fill="#5e3824"
+            stroke="#c4c0b5"
+            strokeWidth="1.3"
+          />
+          <path
+            d="M75,43 H88 M76,46.5 H90 M78,50 H92 M80,53.5 H94.5 M82,57 H97 M84,60.5 H98.5"
+            stroke="#3c1e12"
+            strokeWidth="1.25"
+          />
+          {/* Two distinctive grip screw pins */}
+          <circle cx="82.5" cy="48.2" r="1.75" fill="#ece9df" stroke="#161513" strokeWidth="0.7" />
+          <circle cx="88.5" cy="56.8" r="1.75" fill="#ece9df" stroke="#161513" strokeWidth="0.7" />
+
+          {/* Angled magazine baseplate / heel spur */}
+          <polygon points="83,63.5 101.5,59 103.5,64 85.5,68.5" fill="#2c2a26" stroke="#ece9df" strokeWidth="1.15" />
         </svg>
       );
 
@@ -197,7 +240,7 @@ export default function WeaponIcon({ kind }) {
         </svg>
       );
 
-    /* Beskar'gam (_refs/Helmet.jpeg) — Mamba Mandalorian helmet with left rangefinder, brow ridge, T-visor & 2 prominent fangs */
+    /* Beskar'gam (_refs/Helmet.jpeg) — Kodashi Mandalorian helmet with left rangefinder, brow ridge, T-visor & 2 prominent fangs */
     default:
       return (
         <svg className="w-icon-svg" viewBox="0 0 112 80" aria-hidden="true">

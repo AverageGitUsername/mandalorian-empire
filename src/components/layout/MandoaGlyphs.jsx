@@ -31,7 +31,7 @@ const MANDOA_PATHS = {
 };
 
 export default function MandoaGlyphs({
-  text = 'VEX',
+  text = 'VEKSIS',
   height = 14,
   className = '',
   ariaHidden = true

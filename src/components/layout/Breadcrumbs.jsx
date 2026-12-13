@@ -11,7 +11,7 @@ export default function Breadcrumbs({ activeTabObj, onGoHome }) {
           onGoHome();
         }}
       >
-        VK-19BBY // ДАТАПЛЕЙТ
+        VK-1609-RIM // ДАТАПАД
       </button>
       <span className="bc-sep" aria-hidden="true">/</span>
       <span className="bc-current">{activeTabObj.label}</span>

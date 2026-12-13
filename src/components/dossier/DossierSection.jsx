@@ -15,11 +15,11 @@ import InlineDecrypt from './InlineDecrypt.jsx';
 import RecorderDialog from './RecorderDialog.jsx';
 
 const DOSSIER_LOADER_LOGS = [
-  { text: '> ЗАПРОС К ЗАШИФРОВАННОМУ АРХИВУ ИББ · 19 ДБЯ...', status: '[ ПОДКЛЮЧЕНО ]' },
-  { text: '> СВЕРКА КЛЮЧА ДОПУСКА VK-19BBY-MAMBA...', status: '[ ПОДТВЕРЖДЕНО ]', tone: 'ok' },
-  { text: '> ДЕШИФРОВКА ПОЛЕВЫХ СЕГМЕНТОВ ВАР (22 → 19 ДБЯ)...', status: '[ ЧТЕНИЕ ]' },
+  { text: '> ЗАПРОС К ЗАШИФРОВАННОМУ АРХИВУ ИББ · 16:9 GrS...', status: '[ ПОДКЛЮЧЕНО ]' },
+  { text: '> СВЕРКА КЛЮЧА ДОПУСКА VK-1609-RIM...', status: '[ ПОДТВЕРЖДЕНО ]', tone: 'ok' },
+  { text: '> ДЕШИФРОВКА ПОЛЕВЫХ СЕГМЕНТОВ ВАР (13:5 → 16:4 GrS)...', status: '[ ЧТЕНИЕ ]' },
   { text: '> ПОМЕЩЕНИЕ НЕУЧТЁННЫХ ФАКТОВ В КЛАСТЕР ЦЕНЗУРЫ...', status: '[ СКРЫТО ]' },
-  { text: '> СИНХРОНИЗАЦИЯ РЕГИСТРАТОРА BUY’CE И ТАЙМЛАЙНА...', status: '[ ГОТОВ ]', tone: 'ok' }
+  { text: '> СИНХРОНИЗАЦИЯ РЕГИСТРАТОРА BUY’CE И ХРОНИКИ...', status: '[ ГОТОВ ]', tone: 'ok' }
 ];
 
 const RECORDER_WAVE_BARS = [24, 52, 38, 76, 44, 88, 62, 30, 68, 92, 54, 40, 82, 46, 64, 34, 72, 48, 30, 56];
@@ -31,11 +31,11 @@ export default function DossierSection({ isLoaded, onLoaded }) {
     <section className="dossier-wrap" aria-labelledby="dossier-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>АРХИВ ЛИЧНОГО ДЕЛА · ЭПОХА 19 ДБЯ</span>
+          <span>АРХИВ ЛИЧНОГО ДЕЛА · 16:9 GrS</span>
           <span className="pg-eyebrow-right">
             <MandoaGlyphs text="VEKSIS" height={11} />
             <span>///</span>
-            <span>ARCHIVE // 22-19BBY</span>
+            <span>ARCHIVE // 13-16 GRS</span>
           </span>
         </div>
         <div className="pg-title">
@@ -46,7 +46,7 @@ export default function DossierSection({ isLoaded, onLoaded }) {
           <ChamferBox size="sm" variant="bone" className="status-badge-shell">
             <div className="status-badge">
               <span className="class-sq is-bone" aria-hidden="true" />
-              <span>СТАТУС: ПЕРЕПОДПИСАНИЕ ДОГОВОРА</span>
+              <span>СТАТУС: КОНТРАКТ ИББ · ПОИСК ВЫХОДА</span>
             </div>
           </ChamferBox>
         </div>
@@ -54,7 +54,7 @@ export default function DossierSection({ isLoaded, onLoaded }) {
 
       {!isLoaded ? (
         <SectionLoader
-          title="ДЕШИФРОВКА АРХИВА · ДОСЬЕ 19 ДБЯ"
+          title="ДЕШИФРОВКА АРХИВА · ДОСЬЕ 16:9 GrS"
           subtitle="КАНАЛ ИББ // ВСКРЫТИЕ ИСТОРИЧЕСКИХ СЕГМЕНТОВ"
           mandoa="VEKSIS"
           logs={DOSSIER_LOADER_LOGS}
@@ -78,8 +78,8 @@ export default function DossierSection({ isLoaded, onLoaded }) {
           <div className="dossier-bento">
             <div className="dossier-ledger">
               <div className="dossier-ledger-bar">
-                <span>ЛИЧНОЕ ДЕЛО // VK-19BBY-MAMBA</span>
-                <span>04 РАЗДЕЛА · 22–19 ДБЯ</span>
+                <span>ЛИЧНОЕ ДЕЛО // VK-1609-RIM · КОПИЯ ИББ</span>
+                <span>04 РАЗДЕЛА · 13:5–16:9 GrS</span>
               </div>
 
               {DOSSIER_CHAPTERS.map((chapter, idx) => {
@@ -121,7 +121,7 @@ export default function DossierSection({ isLoaded, onLoaded }) {
             <aside className="dossier-side">
               <div className="dossier-side-block timeline-block">
                 <div className="dossier-side-head">
-                  <span>ХРОНИКА · 22 ДБЯ → 19 ДБЯ</span>
+                  <span>ХРОНИКА · 13:5 → 16:9 GrS</span>
                   <span className="micro-stamp">5 ВЕХ</span>
                 </div>
                 <div className="tl-list">
@@ -137,7 +137,10 @@ export default function DossierSection({ isLoaded, onLoaded }) {
 
               <ChamferBox size="md" className="isb-card-shell" innerClassName="isb-card">
                 <div className="isb-card-head">
-                  <span className="stencil-tag">ДОПУСК ИББ</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <span className="stencil-tag">ДОПУСК ИББ</span>
+                    <MandoaGlyphs text="KADED" height={10} />
+                  </span>
                   <span className="micro-stamp">{ISB_CLEARANCE_CARD.code}</span>
                 </div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: 'var(--bone)' }}>
@@ -184,7 +187,7 @@ export default function DossierSection({ isLoaded, onLoaded }) {
 
               <div className="dossier-side-block psych-block">
                 <div className="dossier-side-head">
-                  <span>ПСИХОПРОФИЛЬ · СТРАТЕГ</span>
+                  <span>ПСИХОПРОФИЛЬ · УЯЗВИМОСТИ</span>
                   <span className="class-sq" aria-hidden="true" />
                 </div>
                 <div className="psych-list">

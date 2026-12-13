@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { VAMBRACES } from '../../data/armory.js';
 import { audioEngine } from '../../utils/audioEngine.js';
+import MandoaGlyphs from '../layout/MandoaGlyphs.jsx';
 
 function RightVambraceSvg() {
   return (
@@ -118,7 +119,10 @@ export default function VambraceInspector() {
     <div className="tech-panel vambrace-panel">
       <div className="card-head">
         <span>НАРУЧИ (VAMBRACES) /// 4 МОДУЛЯ</span>
-        <span className="micro-stamp">БЕЗ ОГНЕМЁТА И РАКЕТ</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+          <MandoaGlyphs text="KADED" height={10} />
+          <span className="micro-stamp">БЕЗ ОГНЕМЁТА И РАКЕТ</span>
+        </span>
       </div>
 
       <div className="vambrace-tabs" role="tablist">

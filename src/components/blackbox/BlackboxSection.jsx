@@ -7,19 +7,19 @@ import MandoaGlyphs from '../layout/MandoaGlyphs.jsx';
 import SegmentedBar from '../layout/SegmentedBar.jsx';
 
 const BREACH_STREAM_LINES = [
-  { delay: 0, text: 'Microsoft BeskarOS [Версия 19.BBY.0773]', tone: 'dim' },
+  { delay: 0, text: 'BESKAR-OS // VAMBRACE SHELL [REV 4.16]', tone: 'dim' },
   { delay: 140, text: '(c) Контур правого наруча. Изолированная оболочка OFF-LEDGER.', tone: 'dim' },
   { delay: 320, text: 'C:\\VAMBRACE\\AUTH> bypass.exe --target=BLK_BOX_SECTOR --silent', tone: 'cmd' },
   { delay: 560, text: '[!] ВНИМАНИЕ: ОБНАРУЖЕН МОНИТОРИНГ ИББ (СЕКТОРНЫЙ ПЕРЕХВАТЧИК v4.2)', tone: 'alert' },
   { delay: 820, text: '[*] Монтирование скрытого тома \\\\.\\VAMBRACE_R\\OFF_LEDGER...', tone: 'ok' },
-  { delay: 1080, text: '[*] Инъекция фантомного PID 0x19BB -> подмена вектора таблицы маршрутизации', tone: 'text' },
+  { delay: 1080, text: '[*] Инъекция фантомного PID 0x1609 -> подмена вектора таблицы маршрутизации', tone: 'text' },
   { delay: 1340, text: '    0x7FF0A140  [OK]   ISB_HOOK_GUARD       -> НЕЙТРАЛИЗОВАН', tone: 'text' },
   { delay: 1580, text: '    0x7FF0A188  [OK]   TELEMETRY_MIRROR     -> ЗАГЛУШКА', tone: 'text' },
   { delay: 1840, text: '    0x7FF0A1C2  [OK]   CIPHER_RING_07       -> СМЕЩЕНИЕ КЛЮЧА', tone: 'text' },
   { delay: 2100, text: '[*] Подбор сигнатур владельца по кэшу баллистики 773...', tone: 'text' },
-  { delay: 2380, text: '    HASH_MATCH: 8A-E4-19-BB-773 ... OK', tone: 'ok' },
-  { delay: 2660, text: '[*] Изоляция локального буфера памяти... Запись дампов в /dev/null', tone: 'text' },
-  { delay: 2940, text: '[*] Расчистка секторной маскировки [ПЛАН Б]...', tone: 'text' },
+  { delay: 2380, text: '    HASH_MATCH: 8A-E4-16-09-773 ... OK', tone: 'ok' },
+  { delay: 2660, text: '[*] Изоляция локального буфера памяти... Сброс дампа в NULL_REG', tone: 'text' },
+  { delay: 2940, text: '[*] Расчистка секторной маскировки [CIN VHETIN]...', tone: 'text' },
   { delay: 3240, text: '[!] АППАРАТНЫЙ БАРЬЕР ВТОРОГО КОНТУРА НЕ СНЯТ ПРОГРАММНО.', tone: 'alert' },
   { delay: 3560, text: '[+] ПЕРЕХВАТ ЯДРА ЗАВЕРШЁН. ТРЕБУЕТСЯ ЛИЧНЫЙ КЛЮЧ ДОСТУПА ВЛАДЕЛЬЦА.', tone: 'bone' },
   { delay: 3860, text: '[!] ВНИМАНИЕ: ПОСЛЕ 3 НЕВЕРНЫХ ПОПЫТОК РАЗДЕЛ БУДЕТ БЕЗВОЗВРАТНО СТЁРТ.', tone: 'alert' }
@@ -29,7 +29,7 @@ const SCRAMBLE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+-/';
 const CORRUPT_CHARS = '░▒▓█#?/%$*';
 
 function makeCipherPreview(title, code) {
-  const seed = `${code}::${title}::VK-19BBY-PLAN-B`;
+  const seed = `${code}::${title}::VK-1609-CIN-VHE`;
   let out = '';
   for (let i = 0; i < 6; i++) {
     out += `${seed.split('').reverse().join('')} // 0x${((i + 3) * 471).toString(16).toUpperCase()} :: BLOCK_${i + 1}\n`;
@@ -335,7 +335,7 @@ export default function BlackboxSection({
         <div className="pg-eyebrow">
           <span>СКРЫТЫЙ КОНТУР ДАТАПАДА · ДОСТУП ТОЛЬКО ВЛАДЕЛЬЦУ</span>
           <span className="pg-eyebrow-right" style={{ color: 'var(--alert-bright)' }}>
-            <MandoaGlyphs text="PLANB" height={11} />
+            <MandoaGlyphs text="CIN" height={11} />
             <span>///</span>
             <span>BLK-BOX // OFF-LEDGER</span>
           </span>
@@ -343,7 +343,7 @@ export default function BlackboxSection({
         <div className="pg-title">
           <h1 id="blackbox-heading" style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0, display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
             <KarTaBeskar size={18} />
-            <span>Чёрный ящик · План Б</span>
+            <span>Чёрный ящик · Cin Vhetin</span>
           </h1>
           <ChamferBox size="sm" variant="alert" className="status-badge-shell">
             <div className="status-badge is-alert">
@@ -371,10 +371,10 @@ export default function BlackboxSection({
           <div className="planb-meter">
             <div className="planb-head">
               <span>
-                ГОТОВНОСТЬ АВТОНОМНОГО ВЫХОДА («ПЛАН Б»): <strong>{planBReadiness}%</strong>
+                ГОТОВНОСТЬ ПРОТОКОЛА «CIN VHETIN»: <strong>{planBReadiness}%</strong>
               </span>
               <span className="micro-stamp">
-                СИНХРОНИЗАЦИЯ С ПРОФИЛЕМ «СТРАТЕГ» АКТИВНА
+                СИНХРОНИЗАЦИЯ С БИОМЕТРИЕЙ ВИЗОРА АКТИВНА
               </span>
             </div>
 

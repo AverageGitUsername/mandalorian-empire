@@ -44,9 +44,9 @@ function TelemetryBgVideo() {
 }
 
 const CONSOLE_STEPS = [
-  { delay: 0, pct: 14, text: '> ПОДАЧА ПИТАНИЯ НА ЯДРО ДАТАПАДА · HWK-290...', status: '[ ОК ]', tone: 'ok' },
-  { delay: 700, pct: 32, text: '> КАЛИБРОВКА ОПТИКИ Т-ВИЗОРА BUY’CE «МАМБА»...', status: '[ 16× · ИК ]', tone: 'bone' },
-  { delay: 1450, pct: 54, text: '> СВЕРКА КЛЮЧА ДОПУСКА: VK-19BBY-MAMBA...', status: '[ ИББ · ВНЕШТАТ ]', tone: 'bone' },
+  { delay: 0, pct: 14, text: '> ПОДАЧА ПИТАНИЯ НА ЯДРО ДАТАПАДА · HWK-290...', status: '[ OK ]', tone: 'ok' },
+  { delay: 700, pct: 32, text: '> КАЛИБРОВКА ОПТИКИ Т-ВИЗОРА BUY’CE «КОДАШИ»...', status: '[ 16× · ИК ]', tone: 'bone' },
+  { delay: 1450, pct: 54, text: '> СВЕРКА КЛЮЧА ДОПУСКА: VK-1609-RIM...', status: '[ ИББ · ВНЕШТАТ ]', tone: 'bone' },
   { delay: 2250, pct: 74, text: '> СИНХРОНИЗАЦИЯ ПРАВОГО НАРУЧА И БАЛЛИСТИКИ 773...', status: '[ КАНАЛ ЧИСТ ]', tone: 'ok' },
   { delay: 3100, pct: 90, text: '> ПРОВЕРКА ИЗОЛЯЦИИ СКРЫТОГО КОНТУРА...', status: '[ БЛОК АКТИВЕН ]', tone: 'bone' },
   { delay: 3900, pct: 100, text: '> ВИЗОР ГОТОВ. ОЖИДАНИЕ РУЧНОЙ РАЗБЛОКИРОВКИ.', status: '[ ГОТОВ ]', tone: 'ok' }
@@ -109,7 +109,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
   const [progress, setProgress] = useState(14);
   const [consoleReady, setConsoleReady] = useState(false);
   const [exiting, setExiting] = useState(false);
-  const [clock, setClock] = useState('19:00:00');
+  const [clock, setClock] = useState('16:00:00');
 
   const videoRef = useRef(null);
   const cinemaDoneRef = useRef(false);
@@ -245,7 +245,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
       const sec = Math.floor((Date.now() - startedAt) / 1000);
       const mm = String(Math.floor(sec / 60)).padStart(2, '0');
       const ss = String(sec % 60).padStart(2, '0');
-      setClock(`19:${mm}:${ss}`);
+      setClock(`16:${mm}:${ss}`);
     }, 250);
 
     return () => {
@@ -338,7 +338,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
         <div className="boot-sigil-frame">
           <div className="boot-reticle" aria-hidden="true" />
           <div className="boot-sigil-clip">
-            <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+            <img className="mamba-sigil" src={mambaSigil} alt="Сигил гадюки Кодаши" />
           </div>
         </div>
 
@@ -350,7 +350,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
           </div>
 
           <div className="boot-gate-eyebrow">
-            ВХОДЯЩИЙ КОНТУР // HWK-290 · 19 ДБЯ
+            ВХОДЯЩИЙ КОНТУР // HWK-290 · 16:9 GrS
           </div>
 
           <div className="boot-gate-sub">
@@ -401,8 +401,8 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
           <div className="boot-intro-tag">
             <span className="class-sq" aria-hidden="true" />
             <KarTaBeskar size={11} />
-            <span>HWK-290 // OUTER-RIM · 19 ДБЯ</span>
-            <MandoaGlyphs text="VEX" height={10} />
+            <span>HWK-290 // OUTER-RIM · 16:9 GrS</span>
+            <MandoaGlyphs text="KODASHI" height={10} />
           </div>
           <div className="boot-intro-tag is-dim">
             <span>СИНХРОНИЗАЦИЯ НАРУЧА</span>
@@ -447,7 +447,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
       <div className="boot-sigil-frame">
         <div className="boot-reticle" aria-hidden="true" />
         <div className="boot-sigil-clip">
-          <img className="mamba-sigil" src={mambaSigil} alt="Сигил Чёрной Мамбы" />
+          <img className="mamba-sigil" src={mambaSigil} alt="Сигил гадюки Кодаши" />
         </div>
       </div>
 
@@ -456,7 +456,7 @@ export default function BootScreen({ open, isReboot = false, onUnlock }) {
           <span className="boot-header-left">
             <span className="class-sq" aria-hidden="true" />
             <KarTaBeskar size={12} />
-            <span>ДАТАПАД · ВЕКСИС КИР’АН · 19 ДБЯ</span>
+            <span>ДАТАПАД · ВЕКСИС КИР’АН · 16:9 GrS</span>
             <MandoaGlyphs text="BUYCE" height={11} />
           </span>
           <span className="boot-timer">{clock}</span>

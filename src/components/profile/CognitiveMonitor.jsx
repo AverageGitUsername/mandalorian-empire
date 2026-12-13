@@ -46,7 +46,7 @@ export default function CognitiveMonitor({ active, decryptedCount, totalBlackbox
 
   const tensionVerdict =
     decryptedCount === totalBlackbox && totalBlackbox > 0
-      ? 'ПЛАН Б РАЗВЁРНУТ · КОНТУР ВСКРЫТ'
+      ? 'CIN VHETIN РАЗВЁРНУТ · КОНТУР ВСКРЫТ'
       : decryptedCount > 0
         ? `КОНТУР ЧАСТИЧНО ОТКРЫТ (${decryptedCount}/${totalBlackbox})`
         : 'СКРЫТОЕ ДАВЛЕНИЕ · КОНТУР ЗАШИФРОВАН';
@@ -179,8 +179,8 @@ export default function CognitiveMonitor({ active, decryptedCount, totalBlackbox
   return (
     <div ref={containerRef} className="tech-panel cog-panel">
       <div className="card-head">
-        <span>КОГНИТИВНЫЙ МОНИТОР /// СТРАТЕГ</span>
-        <span className="micro-stamp">СИСТЕМНЫЙ РАСЧЁТ</span>
+        <span>КОГНИТИВНЫЙ МОНИТОР /// БИОМЕТРИЯ ВИЗОРА</span>
+        <span className="micro-stamp">АВТОНОМНЫЙ КОНТУР</span>
       </div>
 
       <div className="osc-box">

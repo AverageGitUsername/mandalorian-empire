@@ -8,7 +8,7 @@ export default function ChassisRails() {
         <div className="rail-grip" />
         <div className="rail-ticks" />
         <div className="rail-glyph-slot">
-          <MandoaGlyphs text="VEX" height={11} />
+          <MandoaGlyphs text="KODASHI" height={10} />
         </div>
         <div className="rail-grip" />
         <span className="rail-rivet" />

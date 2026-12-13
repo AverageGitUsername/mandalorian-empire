@@ -30,9 +30,9 @@ export default function ShipSection({ isLoaded, onLoaded }) {
     <section aria-labelledby="ship-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>МОБИЛЬНАЯ БАЗА И СХРОН КОНТРАКТОРА · 19 ДБЯ</span>
+          <span>МОБИЛЬНАЯ БАЗА И СХРОН КОНТРАКТОРА · 16:9 GrS</span>
           <span className="pg-eyebrow-right">
-            <MandoaGlyphs text="VEX" height={11} />
+            <MandoaGlyphs text="TRAAT" height={11} />
             <span>///</span>
             <span>CEC HWK-290 · OFF-GRID</span>
           </span>
@@ -65,7 +65,7 @@ export default function ShipSection({ isLoaded, onLoaded }) {
         <SectionLoader
           title="КАЛИБРОВКА БОРТОВОГО КОНТУРА · HWK-290"
           subtitle="ПРОВЕРКА СЕРЫХ ТРАНСПОНДЕРОВ И МАГНИТНОГО СХРОНА"
-          mandoa="VEX"
+          mandoa="TRAAT"
           logs={SHIP_LOADER_LOGS}
           durationMs={2600}
           onComplete={onLoaded}
@@ -201,8 +201,8 @@ export default function ShipSection({ isLoaded, onLoaded }) {
                     />
                     <div className="ship-cockpit-hud" aria-hidden="true" />
                     <div className="ship-cockpit-bar">
-                      <span>FLY-BY-WIRE // ПРОЕКЦИЯ НА Т-ВИЗОР BUY’CE</span>
-                      <span style={{ color: 'var(--cyan)' }}>ПОРТ ТРАНСПОНДЕРА: СЕРЫЙ-02</span>
+                      <span>SLAVE-LINK // ПРОЕКЦИЯ НА Т-ВИЗОР BUY’CE</span>
+                      <span style={{ color: 'var(--cyan)' }}>ПОРТ ТРАНСПОНДЕРА: СЕРЫЙ-01</span>
                       <span>ДАЛЬНОМЕР: ПАССИВНЫЙ СКАН</span>
                     </div>
                   </div>
@@ -240,7 +240,10 @@ export default function ShipSection({ isLoaded, onLoaded }) {
             <aside className="tech-panel ship-inspector">
               <div className="card-head">
                 <span>ИНСПЕКТОР БОРТОВОГО УЗЛА</span>
-                <span style={{ color: 'var(--bone)' }}>{current.code} // {current.num}/06</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <MandoaGlyphs text="TRAAT" height={10} />
+                  <span style={{ color: 'var(--bone)' }}>{current.code} // {current.num}/06</span>
+                </span>
               </div>
 
               <div className="node-inspector-box" style={{ flex: 1 }}>
@@ -272,7 +275,8 @@ export default function ShipSection({ isLoaded, onLoaded }) {
                   fontSize: '0.62rem'
                 }}
               >
-                <div style={{ color: 'var(--bone)' }}>РЕГИСТРАЦИЯ: {SHIP_META.registry}</div>
+                <div style={{ color: 'var(--bone)' }}>ТТХ: {SHIP_META.dimensions}</div>
+                <div style={{ color: 'var(--ash-light)' }}>РЕГИСТРАЦИЯ: {SHIP_META.registry}</div>
                 <div style={{ color: 'var(--ash-muted)' }}>ПОКРЫТИЕ: {SHIP_META.coating}</div>
               </div>
             </aside>
@@ -282,7 +286,7 @@ export default function ShipSection({ isLoaded, onLoaded }) {
             <div className="tech-panel ship-systems-panel">
               <div className="card-head">
                 <span>СИСТЕМНАЯ СВОДКА БОРТА</span>
-                <span style={{ color: 'var(--ash-light)' }}>ТЕЛЕМЕТРИЯ // 19 ДБЯ</span>
+                <span style={{ color: 'var(--ash-light)' }}>ТЕЛЕМЕТРИЯ // 16:9 GrS</span>
               </div>
 
               <div className="cog-bars">

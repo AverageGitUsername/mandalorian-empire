@@ -43,9 +43,9 @@ export default function ContactsSection() {
     <section aria-labelledby="contacts-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>КАРТОТЕКА СОЮЗНИКОВ, КУРАТОРОВ И ЦЕЛЕЙ · 19 ДБЯ</span>
+          <span>КАРТОТЕКА СВЯЗНЫХ, КУРАТОРОВ И ЦЕЛЕЙ · 16:9 GrS</span>
           <span className="pg-eyebrow-right">
-            <MandoaGlyphs text="BUYCE" height={11} />
+            <MandoaGlyphs text="ARUE" height={11} />
             <span>///</span>
             <span>CONTINGENCY // VARIABLES</span>
           </span>
@@ -66,7 +66,7 @@ export default function ContactsSection() {
 
       <div className="notice-strip">
         <strong>ПРИНЦИП УЧЁТА:</strong>
-        Векс оценивает людей через призму предсказуемости, полезности и потенциального риска. Два резервных слота оставлены под будущих соигроков или NPC в Discord-ТРП.
+        Вексис оценивает людей через призму предсказуемости, полезности и потенциального риска. Два резервных слота открыты для регистрации новых контактов и целей.
       </div>
 
       <div className="contacts-grid">

@@ -17,7 +17,7 @@ import ShipSection from './components/ship/ShipSection.jsx';
 import BlackboxSection from './components/blackbox/BlackboxSection.jsx';
 import CommlinkSection from './components/commlink/CommlinkSection.jsx';
 
-const BOOT_SESSION_KEY = 'mamba_boot_done';
+const BOOT_SESSION_KEY = 'kodashi_boot_done';
 
 export default function App() {
   const [bootOpen, setBootOpen] = useState(() => {

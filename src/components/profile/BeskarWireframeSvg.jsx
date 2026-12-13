@@ -291,7 +291,7 @@ export default function BeskarWireframeSvg({ selectedId }) {
         <rect x="227" y="214" width="12" height="19" fill="#181714" stroke="#999489" strokeWidth="0.95" />
       </g>
 
-      {/* ── 02. RIGHT PAULDRON (VIEWER LEFT) + BLACK MAMBA SIGIL ── */}
+      {/* ── 02. RIGHT PAULDRON (VIEWER LEFT) + KODASHI SIGIL ── */}
       <g className={z('pauldron-right')}>
         {/* Folded dark sleeve beneath pauldron */}
         <path
@@ -312,7 +312,7 @@ export default function BeskarWireframeSvg({ selectedId }) {
         />
         <path d="M118,136 C120,118 130,108 148,107" fill="none" stroke="#625f58" strokeWidth="0.8" />
 
-        {/* Stylized Mini Black Mamba Snake-Head Stencil on Pauldron */}
+        {/* Stylized Mini Kodashi Viper-Head Stencil on Pauldron */}
         <g stroke="#ece9df" strokeWidth="0.95" fill="none">
           <path d="M120,126 C122,116 134,112 144,116 L138,121 L142,126 L131,124 L126,133 L121,130 Z" />
           <path d="M137,118 L139,124 M133,119 L134,123" strokeWidth="0.85" />
@@ -443,7 +443,7 @@ export default function BeskarWireframeSvg({ selectedId }) {
         />
       </g>
 
-      {/* ── 01. HELMET «МАМБА» (BUY'CE — T-VISOR, RANGEFINDER & 2 FANGS) ── */}
+      {/* ── 01. HELMET «KODASHI» (BUY'CE — T-VISOR, RANGEFINDER & 2 FANGS) ── */}
       <g className={z('helmet')}>
         {/* Left-viewer Rangefinder Stalk & Wedge Sensor Head */}
         <line x1="165" y1="12" x2="165" y2="56" stroke="#d4d0c5" strokeWidth="2.1" />

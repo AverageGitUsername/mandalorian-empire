@@ -40,7 +40,7 @@ export default function ArmorSchematic() {
 
             {/* Top-Right */}
             <text x="376" y="25" textAnchor="end" fill="#ece9df" fontWeight="700">OPTIC · BUY’CE</text>
-            <text x="376" y="34" textAnchor="end">16× IR · SIGIL: MAMBA</text>
+            <text x="376" y="34" textAnchor="end">16× IR · SIGIL: KODASHI</text>
             <rect x="332" y="38" width="44" height="2.4" fill="#23211d" />
             <rect x="338" y="38" width="38" height="2.4" fill="#4ec5e6" opacity="0.88" />
 

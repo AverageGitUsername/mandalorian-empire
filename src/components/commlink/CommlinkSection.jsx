@@ -12,7 +12,7 @@ import MandoaGlyphs from '../layout/MandoaGlyphs.jsx';
 import SubspaceRadar from './SubspaceRadar.jsx';
 
 function computeHexHash(str) {
-  let h = 0x19bb;
+  let h = 0x1609;
   for (let i = 0; i < str.length; i++) {
     h = (h * 31 + str.charCodeAt(i)) & 0xffff;
   }
@@ -67,7 +67,7 @@ export default function CommlinkSection({ active }) {
                 color: priority.alert ? 12073006 : 15526367,
                 fields: [
                   { name: 'Отправитель', value: cleanSender, inline: true },
-                  { name: 'Обратный канал / Discord', value: replyTag.trim() || 'Не указан', inline: true },
+                  { name: 'Обратный канал', value: replyTag.trim() || 'Не указан', inline: true },
                   { name: 'Хэш пакета', value: `${packetHash} (${byteCount} байт)`, inline: true }
                 ]
               }
@@ -86,7 +86,7 @@ export default function CommlinkSection({ active }) {
       setFeed(prev => [
         {
           id: `log-${Date.now()}`,
-          time: `19 ДБЯ · ${hh}:${mm}`,
+          time: `16:9 GrS · ${hh}:${mm}`,
           sender: cleanSender.toUpperCase(),
           channel: relay.name.replace(/^\d+\.\s*/, ''),
           priority: priority.label,
@@ -97,13 +97,13 @@ export default function CommlinkSection({ active }) {
       setMessage('');
       setStatusMsg({
         text: DISCORD_WEBHOOK_URL
-          ? `ПЕРЕДАНО В DISCORD WEBHOOK · ХЭШ ${packetHash}`
+          ? `ПАКЕТ ПЕРЕДАН В ШЛЮЗ · ХЭШ ${packetHash}`
           : `ПАКЕТ ЗАПИСАН В ЛОКАЛЬНЫЙ БУФЕР (ЛОГ #${feed.length + 1}) · ХЭШ ${packetHash}`,
         isError: false
       });
     } catch (err) {
       audioEngine.alertPulse();
-      setStatusMsg({ text: `СБОЙ ОТПРАВКИ WEBHOOK: ${err.message}`, isError: true });
+      setStatusMsg({ text: `СБОЙ ПЕРЕДАЧИ: ${err.message}`, isError: true });
     } finally {
       setSending(false);
     }
@@ -113,9 +113,9 @@ export default function CommlinkSection({ active }) {
     <section aria-labelledby="comm-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>ПОДПРОСТРАНСТВЕННАЯ СВЯЗЬ · ШИФРОВАНИЕ КЛАССА «МАМБА»</span>
+          <span>ПОДПРОСТРАНСТВЕННАЯ СВЯЗЬ · ШИФРОВАНИЕ КЛАССА «КОДАШИ»</span>
           <span className="pg-eyebrow-right">
-            <MandoaGlyphs text="VEX" height={11} />
+            <MandoaGlyphs text="KODASHI" height={11} />
             <span>///</span>
             <span>COMM // {relay.freq}</span>
           </span>
@@ -178,7 +178,7 @@ export default function CommlinkSection({ active }) {
         <div className="comm-right-col">
           <form className="tech-panel comm-console-panel" onSubmit={handleSubmit}>
             <div className="card-head">
-              <span>ФОРМИРОВАНИЕ IC-ПАКЕТА /// КОНТРАКТ</span>
+              <span>ФОРМИРОВАНИЕ ПАКЕТА /// КОНТРАКТ</span>
               <span style={{ color: 'var(--bone)' }}>
                 {byteCount} БАЙТ · ХЭШ: {packetHash}
               </span>
@@ -218,12 +218,12 @@ export default function CommlinkSection({ active }) {
               </div>
 
               <div className="form-field">
-                <label htmlFor="comm-reply">Обратный тег (Discord / Частота)</label>
+                <label htmlFor="comm-reply">Обратный канал / частота</label>
                 <input
                   id="comm-reply"
                   type="text"
                   className="comm-input"
-                  placeholder="@nickname или частота..."
+                  placeholder="Частота или позывной..."
                   value={replyTag}
                   onChange={e => setReplyTag(e.target.value)}
                 />
@@ -243,7 +243,7 @@ export default function CommlinkSection({ active }) {
             </div>
 
             <div className="form-field">
-              <label htmlFor="comm-msg">Текст IC-сообщения или контракта</label>
+              <label htmlFor="comm-msg">Текст сообщения или контракта</label>
               <textarea
                 id="comm-msg"
                 rows={4}
@@ -264,7 +264,7 @@ export default function CommlinkSection({ active }) {
                 {sending ? '[ ПЕРЕДАЧА... ]' : '[ ▸ ОТПРАВИТЬ ПАКЕТ ]'}
               </TacButton>
               <span className="micro-stamp">
-                {DISCORD_WEBHOOK_URL ? 'DISCORD WEBHOOK: ПОДКЛЮЧЁН' : 'РЕЖИМ: ЛОКАЛЬНАЯ ИМИТАЦИЯ'}
+                {DISCORD_WEBHOOK_URL ? 'ШЛЮЗ: ВНЕШНИЙ РЕТРАНСЛЯТОР' : 'ШЛЮЗ: ЛОКАЛЬНЫЙ БУФЕР'}
               </span>
             </div>
 

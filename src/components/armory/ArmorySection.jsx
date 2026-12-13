@@ -11,8 +11,8 @@ import VambraceInspector from './VambraceInspector.jsx';
 import WeaponIcon from './WeaponIcons.jsx';
 
 const ARMORY_LOADER_LOGS = [
-  { text: '> ЗАПРОС К РЕЕСТРУ СНАРЯЖЕНИЯ И КОБУР · 19 ДБЯ...', status: '[ ПОДКЛЮЧЕНО ]' },
-  { text: '> ТЕСТ КАНАЛА НАРУЧЕЙ (ДАТАПЛЕЙТ + КЛЫКИ + ТРОС)...', status: '[ ЛИНК: ОК ]', tone: 'ok' },
+  { text: '> ЗАПРОС К РЕЕСТРУ СНАРЯЖЕНИЯ И КОБУР · 16:9 GrS...', status: '[ ПОДКЛЮЧЕНО ]' },
+  { text: '> ТЕСТ КАНАЛА НАРУЧЕЙ (ТЕРМИНАЛ + КЛЫКИ + ТРОС)...', status: '[ ЛИНК: OK ]', tone: 'ok' },
   { text: '> КАЛИБРОВКА БАЛЛИСТИКИ 773 FIREPUNCHER (4 КОЛЬЦА)...', status: '[ 96% · ТОЧНО ]' },
   { text: '> СВЕРКА УРОВНЯ ЗАРЯДА РЕПУЛЬСОРНОГО РАНЦА...', status: '[ 88% · ТИХИЙ ]' },
   { text: '> АРСЕНАЛ И БОЕВЫЕ ПРЕСЕТЫ СИНХРОНИЗИРОВАНЫ.', status: '[ ГОТОВ ]', tone: 'ok' }
@@ -49,9 +49,9 @@ export default function ArmorySection({ isLoaded, onLoaded }) {
     <section aria-labelledby="armory-heading">
       <div className="pg-head">
         <div className="pg-eyebrow">
-          <span>СНАРЯЖЕНИЕ И БОЕВЫЕ КОНФИГУРАЦИИ · 19 ДБЯ</span>
+          <span>СНАРЯЖЕНИЕ И БОЕВЫЕ КОНФИГУРАЦИИ · 16:9 GrS</span>
           <span className="pg-eyebrow-right">
-            <MandoaGlyphs text="MAMBA" height={11} />
+            <MandoaGlyphs text="KODASHI" height={11} />
             <span>///</span>
             <span>ARSENAL // ZERO-BALLAST</span>
           </span>
@@ -74,7 +74,7 @@ export default function ArmorySection({ isLoaded, onLoaded }) {
         <SectionLoader
           title="КАЛИБРОВКА АРСЕНАЛА И ВЫКЛАДОК"
           subtitle="СВЕРКА БОЕКОМПЛЕКТА, НАРУЧЕЙ И БАЛЛИСТИКИ 773"
-          mandoa="MAMBA"
+          mandoa="KODASHI"
           logs={ARMORY_LOADER_LOGS}
           durationMs={2600}
           onComplete={onLoaded}

@@ -9,7 +9,7 @@ import SegmentedBar from './SegmentedBar.jsx';
 export default function SectionLoader({
   title,
   subtitle,
-  mandoa = 'VEX',
+  mandoa = 'VEKSIS',
   logs = [],
   tone = 'bone',
   durationMs = 2600,

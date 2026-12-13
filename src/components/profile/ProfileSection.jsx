@@ -40,7 +40,7 @@ export default function ProfileSection({ active, decryptedCount, totalBlackbox }
 
           <div className="tech-panel status-card">
             <div className="card-head">
-              <span>СОСТОЯНИЕ НА ТЕКУЩИЙ ОТЫГРЫШ</span>
+              <span>ПОЛЕВОЙ СТАТУС КОНТУРА</span>
               <span className="class-sq is-ok" aria-hidden="true" />
             </div>
             <div className="kv-list">
@@ -56,12 +56,15 @@ export default function ProfileSection({ active, decryptedCount, totalBlackbox }
           <SpectralDiag active={active} />
         </div>
 
-        {/* 2. CENTER COLUMN: PASSPORT + COGNITIVE STRATEGIST MONITOR */}
+        {/* 2. CENTER COLUMN: PASSPORT + COGNITIVE VISOR MONITOR */}
         <div className="center-col">
           <div className="tech-panel passport-panel">
             <div className="card-head">
-              <span>ПАСПОРТ КОНТРАКТОРА /// УЧЁТНАЯ КАРТА</span>
-              <span className="micro-stamp">ID: VK-19BBY</span>
+              <span>ПАСПОРТ КОНТРАКТОРА /// КОПИЯ ИББ</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <MandoaGlyphs text="VEKSIS" height={10} />
+                <span className="micro-stamp">ID: VK-1609-RIM</span>
+              </span>
             </div>
 
             <div className="passport-top-grid">

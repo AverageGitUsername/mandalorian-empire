@@ -56,17 +56,17 @@ export default function TopDeck({
       <div className="deck-top-row">
         <div className="deck-identity">
           <div className="deck-sigil-slot">
-            <img className="mamba-sigil" src={mambaSigil} alt="Чёрная Мамба" />
+            <img className="mamba-sigil" src={mambaSigil} alt="Сигил гадюки Кодаши" />
           </div>
           <div className="deck-id-meta">
             <div className="deck-callsign-line">
               <span className="class-sq" aria-hidden="true" />
               <span className="deck-callsign">ВЕКСИС КИР'АН</span>
               <KarTaBeskar size={13} className="deck-karta" />
-              <MandoaGlyphs text="VEX" height={11} className="deck-mandoa" />
+              <MandoaGlyphs text="KODASHI" height={11} className="deck-mandoa" />
             </div>
             <div className="deck-subline">
-              19 ДБЯ /// КОНТРАКТОР ИББ · ID: VK-19BBY-MAMBA
+              16:9 GrS /// ПОДРЯДЧИК ИББ · ID: VK-1609-RIM
             </div>
           </div>
         </div>
