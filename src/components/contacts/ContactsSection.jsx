@@ -58,7 +58,7 @@ export default function ContactsSection() {
           <ChamferBox size="sm" variant="bone" className="status-badge-shell">
             <div className="status-badge">
               <span className="class-sq is-bone" aria-hidden="true" />
-              <span>ЗАПИСЕЙ: 4 + 2 РЕЗЕРВ</span>
+              <span>ЗАПИСЕЙ: 1 + 5 РЕЗЕРВ</span>
             </div>
           </ChamferBox>
         </div>
@@ -66,7 +66,7 @@ export default function ContactsSection() {
 
       <div className="notice-strip">
         <strong>ПРИНЦИП УЧЁТА:</strong>
-        Вексис оценивает людей через призму предсказуемости, полезности и потенциального риска. Два резервных слота открыты для регистрации новых контактов и целей.
+        Вексис работает без постоянных союзников и личных связей, оценивая встречных по предсказуемости, полезности и уровню риска. Пять резервных ячеек открыты для регистрации новых лиц сектора.
       </div>
 
       <div className="contacts-grid">
