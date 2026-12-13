@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import charImg from '../../assets/char.jpg';
 import { ARMOR_NODES } from '../../data/profile.js';
 import { audioEngine } from '../../utils/audioEngine.js';
+import BeskarWireframeSvg from './BeskarWireframeSvg.jsx';
 
 export default function ArmorSchematic() {
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -27,46 +27,34 @@ export default function ArmorSchematic() {
         <span className="reg-cross br" aria-hidden="true" />
 
         <svg className="schematic-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="armorEdgeFade" cx="50%" cy="48%" r="49%">
-              <stop offset="56%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="86%" stopColor="#ffffff" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-            </radialGradient>
-            <mask id="armorFigureMask">
-              <rect x="0" y="0" width="400" height="500" fill="url(#armorEdgeFade)" />
-            </mask>
-            <clipPath id="armorCleanClip">
-              <rect x="28" y="4" width="344" height="492" />
-            </clipPath>
-          </defs>
+          {/* Full Technical Wireframe Vector Recreation of Veksis Kyr'an */}
+          <BeskarWireframeSvg selectedId={current.id} />
 
-          {/* Subtle warm ash crosshair & Kar'ta Beskar reticle behind character */}
-          <line x1="200" y1="14" x2="200" y2="486" stroke="rgba(236, 233, 223, 0.1)" strokeWidth="0.9" />
-          <line x1="22" y1="240" x2="378" y2="240" stroke="rgba(236, 233, 223, 0.09)" strokeWidth="0.9" />
-          <circle cx="200" cy="240" r="158" fill="none" stroke="rgba(196, 192, 181, 0.14)" strokeWidth="0.8" strokeDasharray="8 6" />
-          <circle cx="200" cy="240" r="118" fill="none" stroke="rgba(236, 233, 223, 0.1)" strokeWidth="0.8" strokeDasharray="3 7" />
+          {/* Corner Auspex Telemetry Readouts (Castiel-style compact corner specs + mini bars) */}
+          <g fontFamily="JetBrains Mono, monospace" fontSize="6.4" fill="#8e8a80" opacity="0.92">
+            {/* Top-Left */}
+            <text x="24" y="25" fill="#ece9df" fontWeight="700">BESKAR’GAM · ASH</text>
+            <text x="24" y="34">SEAL: 94.0% · MATTE</text>
+            <rect x="24" y="38" width="44" height="2.4" fill="#23211d" />
+            <rect x="24" y="38" width="40" height="2.4" fill="#ece9df" opacity="0.78" />
 
-          {/* Centered Char.jpg without side backdrop folds */}
-          <g clipPath="url(#armorCleanClip)" mask="url(#armorFigureMask)">
-            <image
-              href={charImg}
-              x="-232"
-              y="6"
-              width="864"
-              height="486"
-              preserveAspectRatio="xMidYMid slice"
-            />
-          </g>
+            {/* Top-Right */}
+            <text x="376" y="25" textAnchor="end" fill="#ece9df" fontWeight="700">OPTIC · BUY’CE</text>
+            <text x="376" y="34" textAnchor="end">16× IR · SIGIL: MAMBA</text>
+            <rect x="332" y="38" width="44" height="2.4" fill="#23211d" />
+            <rect x="338" y="38" width="38" height="2.4" fill="#4ec5e6" opacity="0.88" />
 
-          {/* Corner Micro-Telemetry Stamps */}
-          <g fontFamily="JetBrains Mono, monospace" fontSize="6.5" fill="#8e8a80" opacity="0.85">
-            <text x="16" y="24" fill="#ece9df">BESKAR’GAM // ASH</text>
-            <text x="16" y="34">SEAL: 94.0%</text>
-            <text x="314" y="24" fill="#c4c0b5">OPTIC: 16× IR</text>
-            <text x="314" y="34">SIGIL: MAMBA</text>
-            <text x="16" y="482">RIGHT VAMBRACE: LINK</text>
-            <text x="292" y="482" fill="#ece9df">REPULSOR: 88%</text>
+            {/* Bottom-Left */}
+            <text x="24" y="463" fill="#c4c0b5" fontWeight="700">VAMBRACE · LINK</text>
+            <text x="24" y="472">DARTS: 4/4 · SCREEN: ON</text>
+            <rect x="24" y="476" width="44" height="2.4" fill="#23211d" />
+            <rect x="24" y="476" width="36" height="2.4" fill="#4ec5e6" opacity="0.85" />
+
+            {/* Bottom-Right */}
+            <text x="376" y="463" textAnchor="end" fill="#c4c0b5" fontWeight="700">REPULSOR · 88%</text>
+            <text x="376" y="472" textAnchor="end">FLARE: 0 K · 773-LINK</text>
+            <rect x="332" y="476" width="44" height="2.4" fill="#23211d" />
+            <rect x="340" y="476" width="36" height="2.4" fill="#ece9df" opacity="0.78" />
           </g>
 
           {/* 6 Clickable Armor Nodes */}
