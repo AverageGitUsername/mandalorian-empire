@@ -78,8 +78,8 @@ export default function DossierSection({ isLoaded, onLoaded }) {
           <div className="dossier-bento">
             <div className="dossier-ledger">
               <div className="dossier-ledger-bar">
-                <span>ЛИЧНОЕ ДЕЛО // VK-1609-RIM · ПОЛНАЯ БИОГРАФИЯ</span>
-                <span>06 ГЛАВ · 11–16:9 GrS</span>
+                <span>ЛИЧНЫЙ КОНТУР // VK-1609-RIM · ПОЛНАЯ БИОГРАФИЯ</span>
+                <span>06 ГЛАВ · ДО 0–16:9 GrS</span>
               </div>
 
               {DOSSIER_CHAPTERS.map((chapter, idx) => {
